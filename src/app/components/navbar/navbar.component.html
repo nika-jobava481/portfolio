@@ -1,0 +1,28 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <span class="logo-text">NIKA JOBAVA</span>
+    </div>
+    
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a class="nav-link" (click)="scrollToSection('hero')">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" (click)="scrollToSection('about')">About</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" (click)="scrollToSection('skills')">Skills</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" (click)="scrollToSection('experience')">Experience</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" (click)="scrollToSection('portfolio')">Portfolio</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" (click)="scrollToSection('contact')">Contact</a>
+      </li>
+    </ul>
+  </div>
+</nav>

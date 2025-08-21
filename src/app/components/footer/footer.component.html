@@ -1,0 +1,47 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3 class="footer-title">NIKA JOBAVA</h3>
+        <p class="footer-description">
+          Frontend Developer passionate about creating smooth, scalable, and visually exciting web applications.
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h4 class="footer-subtitle">Contact</h4>
+        <div class="footer-links">
+          <a class="footer-link" (click)="openLink('mailto:' + contactInfo.email)">
+            <span class="link-icon">📧</span>
+            {{ contactInfo.email }}
+          </a>
+          <a class="footer-link" (click)="openLink('tel:' + contactInfo.phone)">
+            <span class="link-icon">📱</span>
+            {{ contactInfo.phone }}
+          </a>
+          <a class="footer-link" (click)="openLink(contactInfo.linkedin)">
+            <span class="link-icon">💼</span>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4 class="footer-subtitle">Quick Links</h4>
+        <div class="footer-links">
+          <a class="footer-link" (click)="scrollToSection('about')">About</a>
+          <a class="footer-link" (click)="scrollToSection('skills')">Skills</a>
+          <a class="footer-link" (click)="scrollToSection('portfolio')">Portfolio</a>
+          <a class="footer-link" (click)="scrollToSection('contact')">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-divider"></div>
+      <div class="footer-copyright">
+        <p>&copy; {{ currentYear }} NIKA JOBAVA. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,55 @@
+<div class="portfolio-container">
+  <div class="portfolio-content">
+    <div class="section-header">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">A showcase of my recent projects and technical expertise</p>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card" *ngFor="let project of projects">
+        <div class="project-image">
+          <div class="image-placeholder">
+            <span class="placeholder-text">{{ project.title.charAt(0) }}</span>
+          </div>
+          <div class="project-overlay">
+            <div class="overlay-content">
+              <h3 class="project-title">{{ project.title }}</h3>
+              <p class="project-description">{{ project.description }}</p>
+              <div class="project-actions">
+                <button class="action-btn live" (click)="openProject(project.link)">
+                  <span class="btn-icon">🌐</span>
+                  Live Demo
+                </button>
+                <button class="action-btn github" (click)="openGithub(project.github)">
+                  <span class="btn-icon">📁</span>
+                  GitHub
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-info">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+          <div class="project-technologies">
+            <span class="tech-tag" *ngFor="let tech of project.technologies">
+              {{ tech }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-cta">
+      <div class="cta-content">
+        <h3>Interested in working together?</h3>
+        <p>Let's discuss your project and see how I can help bring your ideas to life.</p>
+        <button class="cta-button" (click)="scrollToSection('contact')">
+          Get In Touch
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

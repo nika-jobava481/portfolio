@@ -1,0 +1,45 @@
+<div class="skills-container">
+  <div class="skills-content">
+    <div class="section-header">
+      <h2 class="section-title">Skills & Expertise</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="technical-skills">
+        <h3 class="skills-subtitle">Technical Skills</h3>
+        <div class="skills-cards">
+          <div class="skill-card" *ngFor="let skill of technicalSkills">
+            <div class="skill-card-content">
+              <div class="skill-icon-large">{{ skill.icon }}</div>
+              <h4 class="skill-name">{{ skill.name }}</h4>
+              <div class="skill-glow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="soft-skills">
+        <h3 class="skills-subtitle">Soft Skills & Tools</h3>
+        <div class="skills-badges">
+          <span class="skill-badge" *ngFor="let skill of softSkills">
+            {{ skill }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-summary">
+      <div class="summary-card">
+        <h4>What I Bring to the Table</h4>
+        <ul>
+          <li>Strong foundation in modern web technologies</li>
+          <li>Experience with both frontend and backend development</li>
+          <li>Proven track record of delivering scalable solutions</li>
+          <li>Commitment to clean code and best practices</li>
+          <li>Ability to work effectively in agile teams</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

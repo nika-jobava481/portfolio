@@ -1,0 +1,291 @@
+.about-container {
+  padding: 6rem 2rem;
+  background: #0a0a0a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.about-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+
+  .section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+  }
+
+  .section-line {
+    width: 80px;
+    height: 4px;
+    background: #64ffda;
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-text {
+  .profile-card {
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    .profile-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+      .profile-name {
+        font-family: 'Inter', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.5rem;
+      }
+
+      .profile-role {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.1rem;
+        color: #64ffda;
+        font-weight: 500;
+      }
+    }
+
+    .profile-summary {
+      margin-bottom: 2rem;
+
+      p {
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        line-height: 1.8;
+        color: #8892b0;
+        margin: 0;
+      }
+    }
+
+    .profile-education,
+    .profile-languages {
+      margin-bottom: 2rem;
+
+      h4 {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        color: #8892b0;
+        margin: 0;
+      }
+    }
+
+    .language-tags {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .language-tag {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(100, 255, 218, 0.1);
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        border: 1px solid rgba(100, 255, 218, 0.3);
+
+        .language-name {
+          font-family: 'Inter', sans-serif;
+          font-size: 0.9rem;
+          color: #64ffda;
+          font-weight: 500;
+        }
+
+        .language-level {
+          font-family: 'Inter', sans-serif;
+          font-size: 0.8rem;
+          color: #8892b0;
+          background: rgba(100, 255, 218, 0.2);
+          padding: 0.2rem 0.5rem;
+          border-radius: 12px;
+        }
+      }
+    }
+  }
+}
+
+.about-contact {
+  .contact-card {
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 100px;
+
+    h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateX(5px);
+      }
+
+      .contact-icon {
+        font-size: 1.2rem;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(100, 255, 218, 0.1);
+        border-radius: 50%;
+      }
+
+      .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        .contact-label {
+          font-family: 'Inter', sans-serif;
+          font-size: 0.8rem;
+          color: #8892b0;
+          font-weight: 500;
+        }
+
+        .contact-value {
+          font-family: 'Inter', sans-serif;
+          font-size: 0.95rem;
+          color: #ffffff;
+          text-decoration: none;
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: #64ffda;
+          }
+        }
+      }
+    }
+
+    .contact-cta {
+      margin-top: 2rem;
+      text-align: center;
+
+      .cta-button {
+        background: #64ffda;
+        color: #0a0a0a;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+
+        &:hover {
+          background: #4cd8b8;
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(100, 255, 218, 0.3);
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-contact .contact-card {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    padding: 4rem 1rem;
+  }
+
+  .section-header .section-title {
+    font-size: 2.5rem;
+  }
+
+  .about-text .profile-card {
+    padding: 2rem;
+
+    .profile-header .profile-name {
+      font-size: 1.8rem;
+    }
+  }
+
+  .about-contact .contact-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-header .section-title {
+    font-size: 2rem;
+  }
+
+  .about-text .profile-card {
+    padding: 1.5rem;
+
+    .profile-header .profile-name {
+      font-size: 1.5rem;
+    }
+
+    .language-tags {
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .language-tag {
+        justify-content: center;
+      }
+    }
+  }
+}
