@@ -49,6 +49,50 @@
   margin-bottom: 4rem;
 }
 
+.projects-wrapper {
+  position: relative;
+}
+
+.projects-grid.blurred {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.coming-soon-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  .coming-soon-content {
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid rgba(100, 255, 218, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    text-align: center;
+    backdrop-filter: blur(6px);
+
+    h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #64ffda;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: #8892b0;
+      margin: 0;
+    }
+  }
+}
+
 .project-card {
   background: #1a1a1a;
   border-radius: 16px;

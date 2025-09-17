@@ -6,7 +6,8 @@
       <p class="section-subtitle">A showcase of my recent projects and technical expertise</p>
     </div>
 
-    <div class="projects-grid">
+    <div class="projects-wrapper">
+      <div class="projects-grid blurred">
       <div class="project-card" *ngFor="let project of projects">
         <div class="project-image">
           <div class="image-placeholder">
@@ -38,6 +39,14 @@
               {{ tech }}
             </span>
           </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="coming-soon-overlay">
+        <div class="coming-soon-content">
+          <h3>Projects coming soon</h3>
+          <p>Check back soon to see my latest projects and case studies!</p>
         </div>
       </div>
     </div>
