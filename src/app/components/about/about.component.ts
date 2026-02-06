@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
 export class AboutComponent {
   personalInfo = {
     name: 'NIKA JOBAVA',
-    role: 'Frontend Developer (Angular | TypeScript | SCSS)',
+    role: 'Frontend Developer (Angular | TypeScript | SCSS | PixiJS)',
     email: 'jobavanika481@gmail.com',
     phone: '+995 555 47 67 35',
     location: 'Tbilisi, Georgia',

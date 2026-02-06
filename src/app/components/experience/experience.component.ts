@@ -11,10 +11,20 @@ import { CommonModule } from '@angular/common';
 export class ExperienceComponent {
   experiences = [
     {
+      title: 'Frontend & Web Game Developer',
+      company: 'Crocobet.com | Croco Squad',
+      location: 'Tbilisi, Georgia',
+      period: 'Jan 2026 – Present',
+      description: 'Working as a Frontend Developer on Angular applications and as a web-based game developer using Pixi.js.',
+      achievements: [],
+      technologies: ['Angular', 'TypeScript', 'Pixi.js', 'SCSS', 'Git'],
+      isExpanded: false
+    },
+    {
       title: 'Junior Software Developer',
       company: 'UGT',
       location: 'Tbilisi, Georgia',
-      period: 'Aug 2023 – Present',
+      period: 'Aug 2023 – Dec 2025',
       description: 'Working as a Frontend Developer specializing in Angular applications.',
       achievements: [
         'Developed custom NPM module to streamline development workflow',

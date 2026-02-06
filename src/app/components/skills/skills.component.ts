@@ -16,6 +16,7 @@ export class SkillsComponent {
     { name: 'JavaScript', icon: '🟡' },
     { name: 'HTML5', icon: '🌐' },
     { name: 'React.js', icon: '⚛️' },
+    { name: 'PixiJS', icon: '🖼️' },
     { name: 'Python (Flask)', icon: '🐍' },
     { name: 'RESTful APIs', icon: '🔌' }
   ];
