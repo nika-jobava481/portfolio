@@ -18,7 +18,7 @@ export class ExperienceComponent {
       description: 'Working as a Frontend Developer on Angular applications and as a web-based game developer using Pixi.js.',
       achievements: [],
       technologies: ['Angular', 'TypeScript', 'Pixi.js', 'SCSS', 'Git'],
-      isExpanded: false
+      isExpanded: false 
     },
     {
       title: 'Junior Software Developer',
