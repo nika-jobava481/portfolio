@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- Source for public/cv.pdf. Regenerate: see cv/README.md -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nika Jobava — CV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=block">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #0c0e13; --muted: #5b6272; --line: #e4e6eb; --lime: #c6ff3d; --lime-ink: #3b5200; }
+  html, body { width: 210mm; }
+  body { font: 9.1pt/1.45 'Inter', system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 13mm 16mm 14mm; position: relative; }
+  .page::before { content: ''; position: absolute; inset: 0 0 auto; height: 3.2mm; background: var(--lime); }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-bottom: 5mm; border-bottom: 1px solid var(--line); }
+  h1 { font: 700 30pt/0.95 'Space Grotesk', sans-serif; letter-spacing: -0.04em; }
+  h1 .dot { color: var(--lime); -webkit-text-stroke: 0.6px #8fbf1a; }
+  .role { margin-top: 2.5mm; font: 500 11.5pt 'Space Grotesk', sans-serif; color: var(--muted); }
+  .contact { list-style: none; text-align: right; font-size: 8.6pt; line-height: 1.7; color: var(--muted); }
+  .contact a { color: var(--ink); text-decoration: none; }
+
+  .summary { margin: 4.5mm 0 0; font-size: 9.7pt; line-height: 1.5; }
+
+  h2 { display: flex; align-items: center; gap: 3mm; margin: 5mm 0 2.8mm; font: 500 7.4pt 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  h2::before { content: ''; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 1px #8fbf1a; }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+  .job + .job { margin-top: 4mm; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+  h3 { font: 600 12pt 'Space Grotesk', sans-serif; letter-spacing: -0.01em; }
+  .period { font: 500 8pt 'JetBrains Mono', monospace; color: var(--muted); white-space: nowrap; }
+  .company { margin-top: 0.6mm; font-weight: 600; color: var(--lime-ink); font-size: 9.2pt; }
+  .company span { color: var(--muted); font-weight: 400; }
+  .job p { margin-top: 1.6mm; }
+  ul.points { margin-top: 1.8mm; padding-left: 0; list-style: none; }
+  ul.points li { position: relative; padding-left: 4.5mm; margin-top: 0.6mm; color: #2c313c; }
+  ul.points li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 2.4mm; height: 1.3px; background: #8fbf1a; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-top: 2.6mm; }
+  .tag { padding: 0.5mm 2.2mm; border: 1px solid var(--line); border-radius: 99px; font: 500 7.4pt 'JetBrains Mono', monospace; color: #3a404c; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 8mm; }
+  .skill h4 { font: 600 9.4pt 'Space Grotesk', sans-serif; margin-bottom: 1.2mm; }
+  .skill p { color: #2c313c; }
+
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8mm; }
+  .item strong { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+  .item .muted { color: var(--muted); }
+
+  footer { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font: 500 7.2pt 'JetBrains Mono', monospace; color: #9aa0ad; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Nika Jobava<span class="dot">.</span></h1>
+      <p class="role">Frontend &amp; Web Game Developer</p>
+    </div>
+    <ul class="contact">
+      <li>Tbilisi, Georgia</li>
+      <li><a href="mailto:jobavanika481@gmail.com">jobavanika481@gmail.com</a></li>
+      <li><a href="tel:+995555476735">+995 555 47 67 35</a></li>
+      <li><a href="https://www.linkedin.com/in/nika-jobava/">linkedin.com/in/nika-jobava</a></li>
+      <li><a href="https://github.com/nika-jobava481">github.com/nika-jobava481</a></li>
+      <li><a href="https://nika-jobava.vercel.app">nika-jobava.vercel.app</a></li>
+    </ul>
+  </header>
+
+  <p class="summary">
+    Frontend developer with 3+ years of shipping production Angular applications: modular, reusable and built to last.
+    I currently split my time between Angular product work and real-time browser games built with PixiJS.
+    I care about clean component architecture, performance you can feel, and interfaces with real polish.
+  </p>
+
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head"><h3>Frontend &amp; Web Game Developer</h3><span class="period">Jan 2026 — Present</span></div>
+    <p class="company">Crocobet · Croco Squad <span>· Tbilisi, Georgia</span></p>
+    <p>Building customer-facing Angular features and real-time browser games with PixiJS for a high-traffic online entertainment platform.</p>
+    <ul class="points">
+      <li>Develop interactive, animation-heavy web games in PixiJS, with a focus on smooth performance on both mobile and desktop</li>
+      <li>Build and maintain features in large-scale Angular applications used by a wide audience</li>
+      <li>Connect game clients to backend services and live data</li>
+      <li>Work closely with designers, artists and backend engineers to ship polished releases</li>
+    </ul>
+    <div class="tags"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">PixiJS</span><span class="tag">SCSS</span><span class="tag">Git</span></div>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><h3>Junior Software Developer</h3><span class="period">Aug 2023 — Dec 2025</span></div>
+    <p class="company">UGT <span>· Tbilisi, Georgia</span></p>
+    <p>Frontend developer on enterprise Angular applications in an Agile team.</p>
+    <ul class="points">
+      <li>Built a custom internal NPM package that streamlined shared development workflows</li>
+      <li>Restructured project architecture to cut technical debt and make codebases easier to extend</li>
+      <li>Introduced process improvements that sped up team delivery</li>
+      <li>Reviewed code and mentored newer developers</li>
+      <li>Worked in Agile/Scrum with cross-functional teams</li>
+    </ul>
+    <div class="tags"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">SCSS</span><span class="tag">Git</span><span class="tag">Agile/Scrum</span></div>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="skill"><h4>Core frontend</h4><p>Angular, TypeScript, JavaScript, HTML5, SCSS / CSS, RESTful APIs</p></div>
+    <div class="skill"><h4>Games &amp; graphics</h4><p>PixiJS, Canvas / WebGL, Game UI</p></div>
+    <div class="skill"><h4>Testing &amp; quality</h4><p>Jest, Jasmine, SonarQube, Code review</p></div>
+    <div class="skill"><h4>Workflow</h4><p>Git, CI/CD, Agile / Scrum, Documentation</p></div>
+    <div class="skill"><h4>Also worked with</h4><p>React.js, Python (Flask)</p></div>
+    <div class="skill"><h4>How I work</h4><p>Problem solving, Team collaboration, Mentoring, Cross-functional work</p></div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>Education</h2>
+      <p class="item"><strong>BSc Information Technology</strong><br><span class="muted">Business and Technology University (BTU), Tbilisi · 2022–2026</span></p>
+    </div>
+    <div>
+      <h2>Languages</h2>
+      <p class="item"><strong>Georgian</strong> <span class="muted">· Native</span><br><strong>English</strong> <span class="muted">· B2</span></p>
+    </div>
+  </div>
+
+  <footer><span>nika-jobava.vercel.app</span><span>Nika Jobava · CV</span></footer>
+</div>
+</body>
+</html>

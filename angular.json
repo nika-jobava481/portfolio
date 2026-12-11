@@ -50,7 +50,8 @@
                   "maximumError": "50kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "allowedCommonJsDependencies": ["@xmldom/xmldom"]
             },
             "development": {
               "optimization": false,

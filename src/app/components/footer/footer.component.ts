@@ -1,36 +1,15 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { PROFILE } from '../../profile';
+import { IconComponent } from '../../shared/icon.component';
 
 @Component({
   selector: 'app-footer',
-  standalone: true,
-  imports: [CommonModule],
+  imports: [IconComponent],
   templateUrl: './footer.component.html',
-  styleUrl: './footer.component.scss'
+  styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
-  currentYear = new Date().getFullYear();
-  
-  contactInfo = {
-    email: 'jobavanika481@gmail.com',
-    phone: '+995 555 47 67 35',
-    linkedin: 'https://www.linkedin.com/in/nika-jobava/'
-  };
-
-  openLink(url: string) {
-    if (url.startsWith('http')) {
-      window.open(url, '_blank');
-    } else if (url.startsWith('tel:')) {
-      window.open(url);
-    } else if (url.startsWith('mailto:')) {
-      window.open(url);
-    }
-  }
-
-  scrollToSection(sectionId: string) {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  }
+  readonly p = PROFILE;
+  readonly year = new Date().getFullYear();
+  readonly links = ['About', 'Experience', 'Skills', 'Work', 'Contact'];
 }

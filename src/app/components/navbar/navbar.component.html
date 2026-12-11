@@ -1,28 +1,37 @@
-<nav class="navbar" [class.scrolled]="isScrolled">
-  <div class="nav-container">
-    <div class="nav-logo">
-      <span class="logo-text">NIKA JOBAVA</span>
-    </div>
-    
-    <ul class="nav-menu">
-      <li class="nav-item">
-        <a class="nav-link" (click)="scrollToSection('hero')">Home</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" (click)="scrollToSection('about')">About</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" (click)="scrollToSection('skills')">Skills</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" (click)="scrollToSection('experience')">Experience</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" (click)="scrollToSection('portfolio')">Portfolio</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" (click)="scrollToSection('contact')">Contact</a>
-      </li>
-    </ul>
+<header class="nav" data-motion [class.scrolled]="isScrolled" [class.menu-open]="menuOpen">
+  <div class="nav-inner">
+    <a href="#hero" class="logo" (click)="setMenu(false)" aria-label="Nika Jobava, back to top">
+      <span class="logo-mark">NJ</span>
+      <span class="logo-name">Nika Jobava</span>
+    </a>
+
+    <nav class="links-wrap" aria-label="Primary">
+      <ul class="links" id="nav-menu">
+        @for (link of links; track link.id; let i = $index) {
+          <li [style.--i]="i">
+            <a [href]="'#' + link.id" [class.active]="active() === link.id"
+               [attr.aria-current]="active() === link.id ? 'true' : null" (click)="setMenu(false)">
+              <span class="label">{{ link.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="menu-foot">
+        <a class="menu-mail" [href]="'mailto:' + p.email" (click)="setMenu(false)">{{ p.email }}</a>
+        <div class="menu-socials">
+          <a class="icon-btn" [href]="p.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><app-icon name="github" /></a>
+          <a class="icon-btn" [href]="p.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><app-icon name="linkedin" /></a>
+        </div>
+      </div>
+    </nav>
+
+    <a class="btn btn-primary btn-sm nav-cta" href="#contact">Let's talk</a>
+
+    <button class="burger" type="button" aria-controls="nav-menu"
+            [attr.aria-expanded]="menuOpen" [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'"
+            (click)="setMenu(!menuOpen)">
+      <span></span><span></span>
+    </button>
   </div>
-</nav>
+</header>

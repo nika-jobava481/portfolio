@@ -1,75 +1,41 @@
-<div class="experience-container">
-  <div class="experience-content">
-    <div class="section-header">
-      <h2 class="section-title">Professional Experience</h2>
-      <div class="section-line"></div>
-    </div>
+<div class="container section">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><b>02</b> Experience</span>
+    <h2 class="section-title">Where I've <em>worked.</em></h2>
+    <p class="section-lead">
+      Most of my day-to-day work lives behind NDAs, so here's the shape of it instead of screenshots.
+    </p>
+  </header>
 
-    <div class="experience-timeline">
-      <div class="timeline-item" *ngFor="let experience of experiences; let i = index">
-        <div class="timeline-marker">
-          <div class="marker-dot"></div>
-          <div class="marker-line" *ngIf="i < experiences.length - 1"></div>
+  <ol class="road" #road>
+
+    @for (job of jobs; track job.company; let i = $index) {
+      <li class="stop" [class.flip]="i % 2 === 1" appReveal>
+        <span class="node" [class.current]="job.current" aria-hidden="true"></span>
+
+        <div class="when">
+          <span class="period">{{ job.period }}</span>
+          @if (job.current) { <span class="chip chip-accent"><span class="pulse"></span>Current</span> }
         </div>
 
-        <div class="experience-card" [class.expanded]="experience.isExpanded">
-          <div class="card-header" (click)="toggleExpansion(experience)">
-            <div class="header-content">
-              <h3 class="job-title">{{ experience.title }}</h3>
-              <div class="company-info">
-                <span class="company-name">{{ experience.company }}</span>
-                <span class="company-location">{{ experience.location }}</span>
-              </div>
-              <span class="job-period">{{ experience.period }}</span>
-            </div>
-            <div class="expand-icon">
-              <span class="icon" [class.rotated]="experience.isExpanded">▼</span>
-            </div>
-          </div>
-
-          <div class="card-content" [class.show]="experience.isExpanded">
-            <p class="job-description">{{ experience.description }}</p>
-            
-            <div class="achievements-section">
-              <h4>Key Achievements</h4>
-              <ul class="achievements-list">
-                <li *ngFor="let achievement of experience.achievements">
-                  {{ achievement }}
-                </li>
-              </ul>
-            </div>
-
-            <div class="technologies-section">
-              <h4>Technologies Used</h4>
-              <div class="tech-tags">
-                <span class="tech-tag" *ngFor="let tech of experience.technologies">
-                  {{ tech }}
-                </span>
-              </div>
-            </div>
+        <div class="what">
+          <h3>{{ job.title }}</h3>
+          <p class="company">{{ job.company }} <span>·</span> {{ job.location }}</p>
+          <p class="summary">{{ job.summary }}</p>
+          <ul class="points">
+            @for (point of job.points; track point) { <li>{{ point }}</li> }
+          </ul>
+          <div class="chips">
+            @for (tech of job.tech; track tech) { <span class="chip">{{ tech }}</span> }
           </div>
         </div>
-      </div>
-    </div>
+      </li>
+    }
 
-    <div class="experience-summary">
-      <div class="summary-card">
-        <h4>Career Highlights</h4>
-        <div class="highlights-grid">
-          <div class="highlight-item">
-            <div class="highlight-number">2+</div>
-            <div class="highlight-label">Years Experience</div>
-          </div>
-          <div class="highlight-item">
-            <div class="highlight-number">40%</div>
-            <div class="highlight-label">Technical Debt Reduction</div>
-          </div>
-          <div class="highlight-item">
-            <div class="highlight-number">100%</div>
-            <div class="highlight-label">Project Delivery Rate</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    <li class="stop next" appReveal>
+      <span class="node ghost" aria-hidden="true"></span>
+      <div class="when"><span class="period">Next</span></div>
+      <div class="what"><p class="next-text">Still writing this part.</p></div>
+    </li>
+  </ol>
 </div>

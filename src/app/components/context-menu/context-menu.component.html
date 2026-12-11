@@ -1,0 +1,33 @@
+@if (menu; as m) {
+  <div class="ctx" #menu role="menu" [attr.aria-label]="m.title"
+       [style.left.px]="x" [style.top.px]="y"
+       (keydown)="onKey($event)" (contextmenu)="$event.preventDefault()">
+    <p class="title">{{ m.title }}</p>
+
+    @if (m.browserRow) {
+      <div class="nav-row">
+        <button role="menuitem" type="button" (click)="browser('back')" aria-label="Back" title="Back"><app-icon name="arrow-left" /></button>
+        <button role="menuitem" type="button" (click)="browser('forward')" aria-label="Forward" title="Forward"><app-icon name="arrow-right" /></button>
+        <button role="menuitem" type="button" (click)="browser('reload')" aria-label="Reload" title="Reload"><app-icon name="reload" /></button>
+      </div>
+    }
+
+    @for (group of m.groups; track $index; let first = $first) {
+      @if (!first || m.browserRow) { <div class="sep"></div> }
+      @for (item of group; track item.label) {
+        <button role="menuitem" type="button" class="item" [class.active]="item.active"
+                [disabled]="item.disabled" (click)="select(item)">
+          @if (item.icon) { <app-icon [name]="item.icon" /> }
+          <span class="label">{{ item.label }}</span>
+          @if (item.active) { <span class="here">here</span> }
+        </button>
+      }
+    }
+
+    <p class="hint"><kbd>Shift</kbd> + right-click for the browser menu</p>
+  </div>
+}
+
+@if (toast) {
+  <div class="toast" role="status"><app-icon name="check" />{{ toast }}</div>
+}

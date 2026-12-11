@@ -1,86 +1,30 @@
-<div class="about-container">
-  <div class="about-content">
-    <div class="section-header">
-      <h2 class="section-title">About Me</h2>
-      <div class="section-line"></div>
+<div class="container section">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><b>01</b> About</span>
+    <h2 class="section-title">Clean code, <em>smooth pixels.</em></h2>
+  </header>
+
+  <div class="grid">
+    <div class="statement" appReveal>
+      <p class="big">
+        I'm a frontend developer with {{ p.yearsExp }}+ years of shipping production Angular apps:
+        modular, reusable and built to last.
+      </p>
+      <p>
+        These days I split my time between Angular product work and real-time browser games built with
+        PixiJS at {{ p.company }}. I care about clean component architecture, performance you can feel,
+        and interfaces with real polish.
+      </p>
     </div>
 
-    <div class="about-grid">
-      <div class="about-text">
-        <div class="profile-card">
-          <div class="profile-header">
-            <h3 class="profile-name">{{ personalInfo.name }}</h3>
-            <p class="profile-role">{{ personalInfo.role }}</p>
-          </div>
-          
-          <div class="profile-summary">
-            <p>{{ personalInfo.summary }}</p>
-          </div>
-
-          <div class="profile-education">
-            <h4>Education</h4>
-            <p>{{ personalInfo.education }}</p>
-          </div>
-
-          <div class="profile-languages">
-            <h4>Languages</h4>
-            <div class="language-tags">
-              <span class="language-tag">
-                <span class="language-name">English</span>
-                <span class="language-level">{{ personalInfo.languages.english }}</span>
-              </span>
-              <span class="language-tag">
-                <span class="language-name">Georgian</span>
-                <span class="language-level">{{ personalInfo.languages.georgian }}</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-contact">
-        <div class="contact-card">
-          <h4>Contact Information</h4>
-          
-          <div class="contact-item">
-            <div class="contact-icon">📧</div>
-            <div class="contact-details">
-              <span class="contact-label">Email</span>
-              <a href="mailto:{{ personalInfo.email }}" class="contact-value">{{ personalInfo.email }}</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon">📱</div>
-            <div class="contact-details">
-              <span class="contact-label">Phone</span>
-              <a href="tel:{{ personalInfo.phone }}" class="contact-value">{{ personalInfo.phone }}</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon">📍</div>
-            <div class="contact-details">
-              <span class="contact-label">Location</span>
-              <span class="contact-value">{{ personalInfo.location }}</span>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon">💼</div>
-            <div class="contact-details">
-              <span class="contact-label">LinkedIn</span>
-              <a href="{{ personalInfo.linkedin }}" target="_blank" rel="noopener noreferrer" class="contact-value">&#64;nika-jobava</a>
-            </div>
-          </div>
-
-          <div class="contact-cta">
-            <button class="cta-button" (click)="scrollToSection('contact')">
-              Get In Touch
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <ul class="facts">
+      @for (fact of facts; track fact.label; let i = $index) {
+        <li class="card fact" appReveal appSpotlight [style.--d]="i">
+          <span class="fact-icon"><app-icon [name]="fact.icon" /></span>
+          <span class="fact-label">{{ fact.label }}</span>
+          <span class="fact-value">{{ fact.value }}</span>
+        </li>
+      }
+    </ul>
   </div>
 </div>

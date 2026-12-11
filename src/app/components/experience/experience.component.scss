@@ -1,378 +1,134 @@
-.experience-container {
-  padding: 6rem 2rem;
-  background: #0a0a0a;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-}
+$node-col: 64px;
 
-.experience-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
-}
+.road {
+  position: relative;
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6rem);
+  padding-block: 1rem;
 
-.section-header {
-  text-align: center;
-  margin-bottom: 4rem;
-
-  .section-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 3rem;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 1rem;
-  }
-
-  .section-line {
-    width: 80px;
-    height: 4px;
-    background: #64ffda;
-    margin: 0 auto;
+  // rail track + scroll-driven fill (--progress set from the component)
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
     border-radius: 2px;
   }
+  &::before {
+    background: linear-gradient(var(--border-2) 85%, transparent);
+  }
+  &::after {
+    background: linear-gradient(var(--accent), var(--violet) 80%, transparent);
+    box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.45);
+    transform-origin: top;
+    transform: scaleY(var(--progress, 0));
+    transition: transform 0.15s linear;
+  }
 }
 
-.experience-timeline {
+.stop {
   position: relative;
-  margin-bottom: 4rem;
+  display: grid;
+  grid-template-columns: 1fr $node-col 1fr;
+  align-items: start;
+}
+.node, .when, .what { grid-row: 1; }
+.node { grid-column: 2; }
+.when { grid-column: 1; align-items: flex-end; text-align: right; }
+.what { grid-column: 3; }
+.flip {
+  .when { grid-column: 3; align-items: flex-start; text-align: left; }
+  .what { grid-column: 1; }
+}
 
-  .timeline-item {
-    display: flex;
-    margin-bottom: 3rem;
-    position: relative;
+.node {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  margin-top: 0.55rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-2);
+  background: var(--bg);
+  transition: border-color 0.6s, background 0.6s, box-shadow 0.6s;
+  transition-delay: 0.2s;
+}
+.stop.is-visible .node:not(.ghost) {
+  border-color: var(--accent);
+  background: var(--bg);
+  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.1), 0 0 22px rgba(var(--accent-rgb), 0.5);
+}
+.stop.is-visible .node.current {
+  background: var(--accent);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--accent-rgb), 0.6);
+    animation: ring 2.4s var(--ease) infinite;
+  }
+}
+@keyframes ring { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+.node.ghost { border-style: dashed; }
 
-    &:last-child {
-      margin-bottom: 0;
-    }
+.when {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.2rem 2rem 0;
+}
+.period {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
 
-    .timeline-marker {
-      position: relative;
-      margin-right: 2rem;
-      flex-shrink: 0;
+.what { padding: 0 2rem; }
+.what h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: -0.03em; }
+.company { margin-top: 0.4rem; color: var(--accent); font-weight: 500; span { color: var(--muted); } }
+.summary { margin-top: 1rem; color: var(--text); opacity: 0.9; }
 
-      .marker-dot {
-        width: 20px;
-        height: 20px;
-        background: #64ffda;
-        border-radius: 50%;
-        border: 4px solid #0a0a0a;
-        box-shadow: 0 0 0 4px rgba(100, 255, 218, 0.2);
-        z-index: 2;
-        position: relative;
-      }
-
-      .marker-line {
-        position: absolute;
-        top: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 2px;
-        height: calc(100% + 3rem);
-        background: linear-gradient(to bottom, #64ffda, rgba(100, 255, 218, 0.3));
-      }
-    }
-
-    .experience-card {
-      flex: 1;
-      background: #1a1a1a;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-      transition: all 0.3s ease;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-
-      &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        border-color: rgba(100, 255, 218, 0.3);
-      }
-
-      &.expanded {
-        border-color: rgba(100, 255, 218, 0.5);
-      }
-
-      .card-header {
-        padding: 2rem;
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        transition: background-color 0.3s ease;
-
-        &:hover {
-          background: rgba(255, 255, 255, 0.02);
-        }
-
-        .header-content {
-          flex: 1;
-
-          .job-title {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-          }
-
-          .company-info {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 0.5rem;
-
-            .company-name {
-              font-family: 'Inter', sans-serif;
-              font-size: 1.1rem;
-              color: #64ffda;
-              font-weight: 600;
-            }
-
-            .company-location {
-              font-family: 'Inter', sans-serif;
-              font-size: 1rem;
-              color: #8892b0;
-            }
-          }
-
-          .job-period {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            color: #8892b0;
-            font-weight: 500;
-          }
-        }
-
-        .expand-icon {
-          .icon {
-            font-size: 1.2rem;
-            color: #64ffda;
-            transition: transform 0.3s ease;
-            display: inline-block;
-
-            &.rotated {
-              transform: rotate(180deg);
-            }
-          }
-        }
-      }
-
-      .card-content {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease;
-        padding: 0 2rem;
-
-        &.show {
-          max-height: 1000px;
-          padding: 0 2rem 2rem;
-        }
-
-        .job-description {
-          font-family: 'Inter', sans-serif;
-          font-size: 1rem;
-          color: #8892b0;
-          line-height: 1.6;
-          margin-bottom: 1.5rem;
-        }
-
-        .achievements-section,
-        .technologies-section {
-          margin-bottom: 1.5rem;
-
-          h4 {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #ffffff;
-            margin-bottom: 1rem;
-          }
-
-          .achievements-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-
-            li {
-              font-family: 'Inter', sans-serif;
-              font-size: 0.95rem;
-              color: #8892b0;
-              margin-bottom: 0.5rem;
-              padding-left: 1.5rem;
-              position: relative;
-              line-height: 1.5;
-
-              &::before {
-                content: '▸';
-                position: absolute;
-                left: 0;
-                color: #64ffda;
-                font-weight: bold;
-              }
-            }
-          }
-
-          .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-
-            .tech-tag {
-              background: rgba(100, 255, 218, 0.1);
-              color: #64ffda;
-              padding: 0.5rem 1rem;
-              border-radius: 20px;
-              font-family: 'Inter', sans-serif;
-              font-size: 0.85rem;
-              font-weight: 500;
-              border: 1px solid rgba(100, 255, 218, 0.3);
-            }
-          }
-        }
-      }
-    }
+.points {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 1.5rem;
+  color: var(--muted);
+  li { position: relative; padding-left: 1.4rem; }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 8px;
+    height: 1.5px;
+    background: var(--accent);
   }
 }
 
-.experience-summary {
-  .summary-card {
-    background: #1a1a1a;
-    border-radius: 16px;
-    padding: 2.5rem;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-
-    h4 {
-      font-family: 'Inter', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-
-      .highlight-item {
-        text-align: center;
-        padding: 1.5rem;
-        background: rgba(255, 255, 255, 0.02);
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        transition: all 0.3s ease;
-
-        &:hover {
-          background: rgba(255, 255, 255, 0.05);
-          transform: translateY(-2px);
-          border-color: rgba(100, 255, 218, 0.3);
-        }
-
-        .highlight-number {
-          font-family: 'Inter', sans-serif;
-          font-size: 2.5rem;
-          font-weight: 700;
-          color: #64ffda;
-          margin-bottom: 0.5rem;
-        }
-
-        .highlight-label {
-          font-family: 'Inter', sans-serif;
-          font-size: 0.9rem;
-          color: #8892b0;
-          font-weight: 500;
-        }
-      }
-    }
-  }
+.next {
+  .period { color: var(--muted); font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.14em; }
+  .next-text { color: var(--muted); font-style: italic; padding-top: 0.15rem; }
 }
 
-// Responsive design
-@media (max-width: 768px) {
-  .experience-container {
-    padding: 4rem 1rem;
+@media (max-width: 860px) {
+  .road::before, .road::after { left: 9px; }
+  .stop, .flip { grid-template-columns: 36px 1fr; row-gap: 0.6rem; }
+  .node { grid-column: 1; justify-self: start; margin-top: 0.3rem; }
+  .when, .flip .when {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    text-align: left;
+    padding: 0;
   }
-
-  .section-header .section-title {
-    font-size: 2.5rem;
-  }
-
-  .experience-timeline .timeline-item {
-    flex-direction: column;
-
-    .timeline-marker {
-      margin-right: 0;
-      margin-bottom: 1rem;
-      align-self: center;
-
-      .marker-line {
-        display: none;
-      }
-    }
-
-    .experience-card .card-header {
-      padding: 1.5rem;
-
-      .header-content .job-title {
-        font-size: 1.3rem;
-      }
-    }
-
-    .experience-card .card-content {
-      padding: 0 1.5rem;
-
-      &.show {
-        padding: 0 1.5rem 1.5rem;
-      }
-    }
-  }
-
-  .experience-summary .summary-card {
-    padding: 2rem;
-
-    .highlights-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-
-      .highlight-item {
-        padding: 1rem;
-
-        .highlight-number {
-          font-size: 2rem;
-        }
-      }
-    }
-  }
-}
-
-@media (max-width: 480px) {
-  .section-header .section-title {
-    font-size: 2rem;
-  }
-
-  .experience-timeline .timeline-item .experience-card {
-    .card-header {
-      padding: 1.25rem;
-
-      .header-content {
-        .job-title {
-          font-size: 1.2rem;
-        }
-
-        .company-info {
-          flex-direction: column;
-          gap: 0.25rem;
-        }
-      }
-    }
-
-    .card-content {
-      padding: 0 1.25rem;
-
-      &.show {
-        padding: 0 1.25rem 1.25rem;
-      }
-    }
-  }
+  .what, .flip .what { grid-column: 2; grid-row: 2; padding: 0; }
+  .next .what { display: none; }
 }

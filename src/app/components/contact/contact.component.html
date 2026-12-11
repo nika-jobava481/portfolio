@@ -1,130 +1,73 @@
-<div class="contact-container">
-  <div class="contact-content">
-    <div class="section-header">
-      <h2 class="section-title">Get In Touch</h2>
-      <div class="section-line"></div>
-      <p class="section-subtitle">Ready to start a project or have a question? Let's talk!</p>
+<div class="container section">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><b>05</b> Contact</span>
+    <h2 class="section-title">Let's <em>talk.</em></h2>
+    <p class="section-lead">
+      I'm working full-time at {{ p.company }}, so I'm not taking on new projects right now, but I'm always
+      happy to talk frontend, games or interesting ideas. I usually reply within 24 hours.
+    </p>
+  </header>
+
+  <div class="grid">
+    <div class="direct" appReveal>
+      <div class="mail-row">
+        <a class="mail" [href]="'mailto:' + p.email">{{ p.email }}</a>
+        <button type="button" class="icon-btn copy" (click)="copyEmail()"
+                [attr.aria-label]="copied ? 'Email copied' : 'Copy email address'">
+          <app-icon [name]="copied ? 'check' : 'copy'" />
+        </button>
+      </div>
+      <span class="copied" aria-live="polite">{{ copied ? 'Copied to clipboard' : '' }}</span>
+
+      <ul class="channels">
+        <li><a [href]="p.phoneHref"><app-icon name="phone" /><span class="label">Phone</span><span class="value">{{ p.phone }}</span></a></li>
+        <li><a [href]="p.linkedin" target="_blank" rel="noopener noreferrer"><app-icon name="linkedin" /><span class="label">LinkedIn</span><span class="value">in/nika-jobava</span><app-icon class="arrow" name="arrow-up-right" /></a></li>
+        <li><a [href]="p.github" target="_blank" rel="noopener noreferrer"><app-icon name="github" /><span class="label">GitHub</span><span class="value">nika-jobava481</span><app-icon class="arrow" name="arrow-up-right" /></a></li>
+        <li><span class="row"><app-icon name="pin" /><span class="label">Location</span><span class="value">{{ p.location }}</span></span></li>
+      </ul>
     </div>
 
-    <div class="contact-grid">
-      <div class="contact-form-section">
-        <div class="form-card">
-          <h3>Send me a message</h3>
-          <form (ngSubmit)="onSubmit()" #contactFormRef="ngForm">
-            <div class="form-group">
-              <label for="name">Name *</label>
-              <input 
-                type="text" 
-                id="name" 
-                name="name" 
-                [(ngModel)]="contactForm.name"
-                [class.error]="formErrors.name"
-                placeholder="Your name"
-                required
-              >
-              <span class="error-message" *ngIf="formErrors.name">{{ formErrors.name }}</span>
-            </div>
-
-            <div class="form-group">
-              <label for="email">Email *</label>
-              <input 
-                type="email" 
-                id="email" 
-                name="email" 
-                [(ngModel)]="contactForm.email"
-                [class.error]="formErrors.email"
-                placeholder="your.email@example.com"
-                required
-              >
-              <span class="error-message" *ngIf="formErrors.email">{{ formErrors.email }}</span>
-            </div>
-
-            <div class="form-group">
-              <label for="subject">Subject *</label>
-              <input 
-                type="text" 
-                id="subject" 
-                name="subject" 
-                [(ngModel)]="contactForm.subject"
-                [class.error]="formErrors.subject"
-                placeholder="What's this about?"
-                required
-              >
-              <span class="error-message" *ngIf="formErrors.subject">{{ formErrors.subject }}</span>
-            </div>
-
-            <div class="form-group">
-              <label for="message">Message *</label>
-              <textarea 
-                id="message" 
-                name="message" 
-                rows="5"
-                [(ngModel)]="contactForm.message"
-                [class.error]="formErrors.message"
-                placeholder="Tell me about your project or question..."
-                required
-              ></textarea>
-              <span class="error-message" *ngIf="formErrors.message">{{ formErrors.message }}</span>
-            </div>
-
-            <button 
-              type="submit" 
-              class="submit-btn" 
-              [disabled]="isSubmitting"
-            >
-              <span *ngIf="!isSubmitting">Send Message</span>
-              <span *ngIf="isSubmitting">Sending...</span>
-            </button>
-
-            <div class="submit-message" *ngIf="submitMessage" [class]="submitStatus">
-              {{ submitMessage }}
-            </div>
-          </form>
+    <form class="card form" (ngSubmit)="onSubmit()" novalidate appReveal appSpotlight style="--d: 1">
+      <div class="row-2">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name"
+                 [(ngModel)]="contactForm.name" [class.error]="formErrors.name"
+                 [attr.aria-invalid]="!!formErrors.name" aria-describedby="name-err">
+          <span class="error-message" id="name-err">{{ formErrors.name }}</span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"
+                 [(ngModel)]="contactForm.email" [class.error]="formErrors.email"
+                 [attr.aria-invalid]="!!formErrors.email" aria-describedby="email-err">
+          <span class="error-message" id="email-err">{{ formErrors.email }}</span>
         </div>
       </div>
 
-      <div class="contact-info-section">
-        <div class="info-card">
-          <h3>Contact Information</h3>
-          
-          <div class="contact-item" (click)="openLink('mailto:' + contactInfo.email)">
-            <div class="contact-icon">📧</div>
-            <div class="contact-details">
-              <span class="contact-label">Email</span>
-              <span class="contact-value">{{ contactInfo.email }}</span>
-            </div>
-          </div>
-
-          <div class="contact-item" (click)="openLink('tel:' + contactInfo.phone)">
-            <div class="contact-icon">📱</div>
-            <div class="contact-details">
-              <span class="contact-label">Phone</span>
-              <span class="contact-value">{{ contactInfo.phone }}</span>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon">📍</div>
-            <div class="contact-details">
-              <span class="contact-label">Location</span>
-              <span class="contact-value">{{ contactInfo.location }}</span>
-            </div>
-          </div>
-
-          <div class="contact-item" (click)="openLink(contactInfo.linkedin)">
-            <div class="contact-icon">💼</div>
-            <div class="contact-details">
-              <span class="contact-label">LinkedIn</span>
-              <span class="contact-value">&#64;nika-jobava</span>
-            </div>
-          </div>
-
-          <div class="availability-info">
-            <h4>Availability</h4>
-            <p>I'm currently available for new projects and opportunities. I typically respond within 24 hours.</p>
-          </div>
-        </div>
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="text" placeholder="What's this about?"
+               [(ngModel)]="contactForm.subject" [class.error]="formErrors.subject"
+               [attr.aria-invalid]="!!formErrors.subject" aria-describedby="subject-err">
+        <span class="error-message" id="subject-err">{{ formErrors.subject }}</span>
       </div>
-    </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell me what's on your mind…"
+                  [(ngModel)]="contactForm.message" [class.error]="formErrors.message"
+                  [attr.aria-invalid]="!!formErrors.message" aria-describedby="message-err"></textarea>
+        <span class="error-message" id="message-err">{{ formErrors.message }}</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Sending…' : 'Send message' }} <app-icon name="send" />
+      </button>
+
+      <p class="status" [class.success]="submitStatus === 'success'" [class.fail]="submitStatus === 'error'" aria-live="polite">
+        {{ submitMessage }}
+      </p>
+    </form>
   </div>
 </div>

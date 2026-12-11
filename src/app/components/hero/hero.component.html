@@ -1,47 +1,42 @@
-<div class="hero-container">
-  <canvas id="particles" class="particles-canvas"></canvas>
-  
-  <div class="hero-content">
-    <div class="hero-text">
-      <h1 class="hero-title">
-        <span class="title-line">Frontend Developer</span>
-        <span class="title-line">(Angular | TypeScript | SCSS | PixiJS)</span>
-      </h1>
-      
-      <p class="hero-subtitle">
-        Building smooth, scalable, and visually exciting web apps.
-      </p>
-      
-      <div class="hero-cta">
-        <button class="cta-button primary" (click)="scrollToSection('portfolio')">
-          View My Work
-        </button>
-        <button class="cta-button secondary" (click)="scrollToSection('contact')">
-          Get In Touch
-        </button>
-      </div>
-    </div>
-    
-    <div class="hero-visual">
-      <div class="code-block">
-        <div class="code-header">
-          <span class="code-dot red"></span>
-          <span class="code-dot yellow"></span>
-          <span class="code-dot green"></span>
-        </div>
-        <div class="code-content">
-          <pre><code>const developer = {{ '{' }}
-  name: 'Nika Jobava',
-  role: 'Frontend Developer',
-  skills: ['Angular', 'TypeScript', 'SCSS', 'PixiJS'],
-  passion: 'Building amazing web experiences'
-  {{ '}' }};</code></pre>
-        </div>
+<div class="hero" #hero>
+  <div class="stage" #stage aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="container inner">
+    <p class="status intro" style="--d: 0">
+      <span class="pulse"></span>
+      {{ p.role }} &#64; {{ p.company }}
+    </p>
+
+    <h1 class="title">
+      <span class="line"><span>Nika</span></span>
+      <span class="line"><span>Jobava<span class="dot">.</span></span></span>
+    </h1>
+
+    <p class="lead intro" style="--d: 2">
+      I build <strong>Angular apps</strong> that scale and <strong class="hl">browser games</strong> that feel great to play.
+    </p>
+
+    <div class="actions intro" style="--d: 3">
+      <a class="btn btn-primary" href="#experience">View experience <app-icon name="arrow-down" /></a>
+      <a class="btn btn-ghost" [href]="p.cv" download>Download CV <app-icon name="download" /></a>
+      <div class="socials">
+        <a class="icon-btn" [href]="p.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><app-icon name="github" /></a>
+        <a class="icon-btn" [href]="p.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><app-icon name="linkedin" /></a>
       </div>
     </div>
   </div>
-  
-  <div class="scroll-indicator">
-    <div class="scroll-arrow"></div>
+
+  <p class="hint intro" style="--d: 5" aria-hidden="true">
+    <span class="hint-mouse">Move · click the grid</span><span class="hint-touch">Tap the grid</span>
+    <span class="hint-tag">rendered with PixiJS</span>
+  </p>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      @for (item of marquee; track $index) {
+        <span class="item">{{ item }}</span><span class="sep">✦</span>
+      }
+    </div>
   </div>
 </div>

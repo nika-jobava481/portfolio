@@ -1,353 +1,77 @@
-.contact-container {
-  padding: 6rem 2rem;
-  background: #0a0a0a;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-}
-
-.contact-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 4rem;
-
-  .section-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 3rem;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 1rem;
-  }
-
-  .section-line {
-    width: 80px;
-    height: 4px;
-    background: #64ffda;
-    margin: 0 auto 1rem;
-    border-radius: 2px;
-  }
-
-  .section-subtitle {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.1rem;
-    color: #8892b0;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-}
-
-.contact-grid {
+.grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
 }
 
-.contact-form-section {
-  .form-card {
-    background: #1a1a1a;
-    border-radius: 16px;
-    padding: 2.5rem;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+.mail-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.mail {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  word-break: break-all;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat;
+  transition: background-size 0.5s var(--ease), color 0.3s;
+  padding-bottom: 0.15rem;
+  &:hover { color: var(--accent); background-size: 100% 2px; }
+}
+.copy { width: 46px; height: 46px; font-size: 1rem; }
+.copied { display: block; min-height: 1.4em; margin-top: 0.4rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
 
-    h3 {
-      font-family: 'Inter', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .form-group {
-      margin-bottom: 1.5rem;
-
-      label {
-        display: block;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: #ffffff;
-        margin-bottom: 0.5rem;
-      }
-
-      input,
-      textarea {
-        width: 100%;
-        padding: 1rem;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
-        font-family: 'Inter', sans-serif;
-        font-size: 1rem;
-        color: #ffffff;
-        transition: all 0.3s ease;
-        box-sizing: border-box;
-
-        &::placeholder {
-          color: #8892b0;
-        }
-
-        &:focus {
-          outline: none;
-          border-color: #64ffda;
-          background: rgba(255, 255, 255, 0.08);
-        }
-
-        // Override browser autofill styles
-        &:-webkit-autofill,
-        &:-webkit-autofill:hover,
-        &:-webkit-autofill:focus,
-        &:-webkit-autofill:active {
-          -webkit-box-shadow: 0 0 0 30px #1a1a1a inset !important;
-          -webkit-text-fill-color: #ffffff !important;
-          background-color: #1a1a1a !important;
-          transition: background-color 5000s ease-in-out 0s;
-        }
-
-        // Firefox autofill override
-        &:-moz-autofill {
-          background-color: #1a1a1a !important;
-          color: #ffffff !important;
-        }
-
-        // Edge autofill override
-        &:-ms-input-placeholder {
-          color: #8892b0 !important;
-        }
-
-        &.error {
-          border-color: #ff6b6b;
-          background: rgba(255, 107, 107, 0.05);
-        }
-      }
-
-      textarea {
-        resize: vertical;
-        min-height: 120px;
-      }
-
-      .error-message {
-        display: block;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.8rem;
-        color: #ff6b6b;
-        margin-top: 0.5rem;
-      }
-    }
-
-    .submit-btn {
-      width: 100%;
-      background: #64ffda;
-      color: #0a0a0a;
-      border: none;
-      padding: 1rem 2rem;
-      border-radius: 8px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      margin-bottom: 1rem;
-
-      &:hover:not(:disabled) {
-        background: #4cd8b8;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(100, 255, 218, 0.3);
-      }
-
-      &:disabled {
-        opacity: 0.7;
-        cursor: not-allowed;
-      }
-    }
-
-    .submit-message {
-      padding: 1rem;
-      border-radius: 8px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      text-align: center;
-      margin-top: 1rem;
-
-      &.success {
-        background: rgba(76, 175, 80, 0.1);
-        color: #4caf50;
-        border: 1px solid rgba(76, 175, 80, 0.3);
-      }
-
-      &.error {
-        background: rgba(244, 67, 54, 0.1);
-        color: #f44336;
-        border: 1px solid rgba(244, 67, 54, 0.3);
-      }
-    }
+.channels {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  li { border-bottom: 1px solid var(--border); }
+  a, .row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 0.25rem;
+    font-size: 1.05rem;
+    transition: color 0.3s, padding 0.4s var(--ease);
+    > app-icon:first-child { color: var(--muted); font-size: 1.15rem; transition: color 0.3s; }
   }
+  a:hover { padding-left: 0.75rem; > app-icon:first-child { color: var(--accent); } .arrow { opacity: 1; transform: none; } }
+  .label { min-width: 90px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .value { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .arrow { color: var(--accent); opacity: 0; transform: translate(-6px, 6px); transition: opacity 0.3s, transform 0.4s var(--ease); }
 }
 
-.contact-info-section {
-  .info-card {
-    background: #1a1a1a;
-    border-radius: 16px;
-    padding: 2.5rem;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+.form { display: grid; gap: 1.1rem; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.field { display: grid; gap: 0.45rem; }
+label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+input, textarea {
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  font-size: 1rem; // 16px+ stops iOS zooming on focus
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  &::placeholder { color: #5f6678; }
+  &:hover { border-color: var(--border-2); }
+  &:focus { outline: none; border-color: var(--accent); background: rgba(0, 0, 0, 0.45); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.12); }
+  &.error { border-color: #ff6b6b; }
+}
+textarea { resize: vertical; min-height: 140px; }
+.error-message { min-height: 0; font-size: 0.8rem; color: #ff8a8a; &:empty { display: none; } }
 
-    h3 {
-      font-family: 'Inter', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      padding: 1rem;
-      background: rgba(255, 255, 255, 0.02);
-      border-radius: 12px;
-      transition: all 0.3s ease;
-      cursor: pointer;
-
-      &:hover {
-        background: rgba(255, 255, 255, 0.05);
-        transform: translateX(5px);
-      }
-
-      .contact-icon {
-        font-size: 1.2rem;
-        width: 40px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(100, 255, 218, 0.1);
-        border-radius: 50%;
-      }
-
-      .contact-details {
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-
-        .contact-label {
-          font-family: 'Inter', sans-serif;
-          font-size: 0.8rem;
-          color: #8892b0;
-          font-weight: 500;
-        }
-
-        .contact-value {
-          font-family: 'Inter', sans-serif;
-          font-size: 0.95rem;
-          color: #ffffff;
-          font-weight: 500;
-        }
-      }
-    }
-
-    .availability-info {
-      margin-top: 2rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-
-      h4 {
-        font-family: 'Inter', sans-serif;
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: #ffffff;
-        margin-bottom: 1rem;
-      }
-
-      p {
-        font-family: 'Inter', sans-serif;
-        font-size: 0.9rem;
-        color: #8892b0;
-        line-height: 1.6;
-        margin: 0;
-      }
-    }
-  }
+.submit { width: 100%; margin-top: 0.4rem; }
+.status {
+  font-size: 0.9rem;
+  text-align: center;
+  &:empty { display: none; }
+  &.success { color: var(--accent); }
+  &.fail { color: #ff8a8a; }
 }
 
-// Responsive design
-@media (max-width: 1024px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
+@media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr; }
 }
-
-@media (max-width: 768px) {
-  .contact-container {
-    padding: 4rem 1rem;
-  }
-
-  .section-header .section-title {
-    font-size: 2.5rem;
-  }
-
-  .contact-form-section .form-card,
-  .contact-info-section .info-card {
-    padding: 2rem;
-  }
-
-  .contact-form-section .form-card .form-group {
-    margin-bottom: 1.25rem;
-
-    input,
-    textarea {
-      padding: 0.875rem;
-    }
-  }
-}
-
-@media (max-width: 480px) {
-  .section-header .section-title {
-    font-size: 2rem;
-  }
-
-  .contact-form-section .form-card,
-  .contact-info-section .info-card {
-    padding: 1.5rem;
-  }
-
-  .contact-form-section .form-card {
-    .form-group {
-      margin-bottom: 1rem;
-
-      input,
-      textarea {
-        padding: 0.75rem;
-        font-size: 0.9rem;
-      }
-    }
-
-    .submit-btn {
-      padding: 0.875rem 1.5rem;
-      font-size: 0.9rem;
-    }
-  }
-
-  .contact-info-section .info-card {
-    .contact-item {
-      padding: 0.875rem;
-
-      .contact-icon {
-        width: 35px;
-        height: 35px;
-        font-size: 1rem;
-      }
-    }
-  }
+@media (max-width: 520px) {
+  .row-2 { grid-template-columns: 1fr; }
+  .channels .label { min-width: 72px; }
 }

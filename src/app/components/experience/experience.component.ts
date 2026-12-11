@@ -1,44 +1,67 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, inject } from '@angular/core';
+import { RevealDirective } from '../../shared/fx.directives';
 
-@Component({ 
+@Component({
   selector: 'app-experience',
-  standalone: true,
-  imports: [CommonModule],
+  imports: [RevealDirective],
   templateUrl: './experience.component.html',
-  styleUrl: './experience.component.scss'
+  styleUrl: './experience.component.scss',
 })
-export class ExperienceComponent {
-  experiences = [
+export class ExperienceComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('road', { static: true }) road!: ElementRef<HTMLElement>;
+  private zone = inject(NgZone);
+  private onScroll = () => {
+    // fill the rail up to the middle of the viewport
+    const el = this.road.nativeElement, r = el.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (innerHeight * 0.55 - r.top) / r.height));
+    el.style.setProperty('--progress', progress.toFixed(3));
+  };
+
+  // NDA-safe: describes the kind of work, no product names, internals or numbers
+  readonly jobs = [
     {
       title: 'Frontend & Web Game Developer',
-      company: 'Crocobet.com | Croco Squad',
+      company: 'Crocobet · Croco Squad',
       location: 'Tbilisi, Georgia',
-      period: 'Jan 2026 – Present',
-      description: 'Working as a Frontend Developer on Angular applications and as a web-based game developer using Pixi.js.',
-      achievements: [],
-      technologies: ['Angular', 'TypeScript', 'Pixi.js', 'SCSS', 'Git'],
-      isExpanded: false 
+      period: 'Jan 2026 — Present',
+      current: true,
+      summary: 'Building customer-facing Angular features and real-time browser games with PixiJS for a high-traffic online entertainment platform.',
+      points: [
+        'Develop interactive, animation-heavy web games in PixiJS, with a focus on smooth performance on both mobile and desktop',
+        'Build and maintain features in large-scale Angular applications used by a wide audience',
+        'Connect game clients to backend services and live data',
+        'Work closely with designers, artists and backend engineers to ship polished releases',
+      ],
+      tech: ['Angular', 'TypeScript', 'PixiJS', 'SCSS', 'Git'],
     },
     {
       title: 'Junior Software Developer',
       company: 'UGT',
       location: 'Tbilisi, Georgia',
-      period: 'Aug 2023 – Dec 2025',
-      description: 'Working as a Frontend Developer specializing in Angular applications.',
-      achievements: [
-        'Developed custom NPM module to streamline development workflow',
-        'Optimized project architecture reducing technical debt by 40%',
-        'Implemented process improvements that increased team productivity',
-        'Collaborated with cross-functional teams in Agile environment',
-        'Mentored junior developers and conducted code reviews'
+      period: 'Aug 2023 — Dec 2025',
+      current: false,
+      summary: 'Frontend developer on enterprise Angular applications in an Agile team.',
+      points: [
+        'Built a custom internal NPM package that streamlined shared development workflows',
+        'Restructured project architecture to cut technical debt and make codebases easier to extend',
+        'Introduced process improvements that sped up team delivery',
+        'Reviewed code and mentored newer developers',
+        'Worked in Agile/Scrum with cross-functional teams',
       ],
-      technologies: ['Angular', 'TypeScript', 'SCSS', 'Git', 'Agile/Scrum'],
-      isExpanded: false
-    }
+      tech: ['Angular', 'TypeScript', 'SCSS', 'Git', 'Agile/Scrum'],
+    },
   ];
 
-  toggleExpansion(experience: any) {
-    experience.isExpanded = !experience.isExpanded;
+  ngAfterViewInit() {
+    this.zone.runOutsideAngular(() => {
+      addEventListener('scroll', this.onScroll, { passive: true });
+      addEventListener('resize', this.onScroll, { passive: true });
+    });
+    this.onScroll();
+  }
+
+  ngOnDestroy() {
+    removeEventListener('scroll', this.onScroll);
+    removeEventListener('resize', this.onScroll);
   }
 }

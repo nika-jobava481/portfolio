@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, HostListener } from '@angular/core';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
@@ -8,35 +7,34 @@ import { SkillsComponent } from './components/skills/skills.component';
 import { PortfolioComponent } from './components/portfolio/portfolio.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
-
+import { ContextMenuComponent } from './components/context-menu/context-menu.component';
+import { scrollToSection } from './shared/smooth-scroll';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [
-    CommonModule,
     NavbarComponent,
     HeroComponent,
     AboutComponent,
-    SkillsComponent,
     ExperienceComponent,
+    SkillsComponent,
     PortfolioComponent,
     ContactComponent,
-    FooterComponent
+    FooterComponent,
+    ContextMenuComponent,
   ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
 })
-export class AppComponent implements OnInit {
-  title = 'NIKA JOBAVA - Portfolio';
-
-  ngOnInit() {
-    // Enable smooth scrolling for navigation links
-    this.enableSmoothScrolling();
-  }
-
-  private enableSmoothScrolling() {
-    // Add smooth scrolling behavior to the document
-    document.documentElement.style.scrollBehavior = 'smooth';
+export class AppComponent {
+  // every in-page link (#about, #contact, ...) scrolls smoothly instead of jumping
+  @HostListener('document:click', ['$event'])
+  onClick(e: MouseEvent) {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const href = (e.target as HTMLElement).closest('a')?.getAttribute('href');
+    if (!href?.startsWith('#') || href === '#main') return; // skip link keeps native focus behaviour
+    if (!document.getElementById(href.slice(1))) return;
+    e.preventDefault();
+    scrollToSection(href.slice(1));
   }
 }

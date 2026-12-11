@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { PROFILE } from '../../profile';
+import { IconComponent } from '../../shared/icon.component';
+import { RevealDirective, SpotlightDirective } from '../../shared/fx.directives';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule, IconComponent, RevealDirective, SpotlightDirective],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })
@@ -29,15 +31,11 @@ export class ContactComponent {
   submitStatus: 'success' | 'error' | '' = '';
 
   private readonly web3formsEndpoint = 'https://api.web3forms.com/submit';
-  // Replace this with your real access key from web3forms.com
+  // web3forms access keys are public by design
   private readonly web3formsAccessKey = '48acb9c7-06e4-4f81-a923-d9a3348b65fe';
 
-  contactInfo = {
-    email: 'jobavanika481@gmail.com',
-    phone: '+995 555 47 67 35',
-    location: 'Tbilisi, Georgia',
-    linkedin: 'https://www.linkedin.com/in/nika-jobava/'
-  };
+  readonly p = PROFILE;
+  copied = false;
 
   validateForm(): boolean {
     let isValid = true;
@@ -119,13 +117,13 @@ export class ContactComponent {
     }
   }
 
-  openLink(url: string) {
-    if (url.startsWith('http')) {
-      window.open(url, '_blank');
-    } else if (url.startsWith('tel:')) {
-      window.open(url);
-    } else if (url.startsWith('mailto:')) {
-      window.open(url);
+  async copyEmail() {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      this.copied = true;
+      setTimeout(() => (this.copied = false), 2000);
+    } catch {
+      location.href = 'mailto:' + PROFILE.email; // clipboard blocked: fall back to the mail app
     }
   }
 }

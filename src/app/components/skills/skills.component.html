@@ -1,45 +1,24 @@
-<div class="skills-container">
-  <div class="skills-content">
-    <div class="section-header">
-      <h2 class="section-title">Skills & Expertise</h2>
-      <div class="section-line"></div>
-    </div>
+<div class="container section">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><b>03</b> Skills</span>
+    <h2 class="section-title">The <em>toolkit.</em></h2>
+  </header>
 
-    <div class="skills-grid">
-      <div class="technical-skills">
-        <h3 class="skills-subtitle">Technical Skills</h3>
-        <div class="skills-cards">
-          <div class="skill-card" *ngFor="let skill of technicalSkills">
-            <div class="skill-card-content">
-              <div class="skill-icon-large">{{ skill.icon }}</div>
-              <h4 class="skill-name">{{ skill.name }}</h4>
-              <div class="skill-glow"></div>
-            </div>
+  <div class="bento">
+    @for (group of groups; track group.title; let i = $index) {
+      <div class="card cell" [class]="group.variant" appReveal appSpotlight [style.--d]="i % 3">
+        <div class="cell-head">
+          <span class="cell-icon"><app-icon [name]="group.icon" /></span>
+          <div>
+            <h3>{{ group.title }}</h3>
+            <p>{{ group.blurb }}</p>
           </div>
         </div>
-      </div>
-
-      <div class="soft-skills">
-        <h3 class="skills-subtitle">Soft Skills & Tools</h3>
-        <div class="skills-badges">
-          <span class="skill-badge" *ngFor="let skill of softSkills">
-            {{ skill }}
-          </span>
+        <div class="chips">
+          @for (item of group.items; track item) { <span class="chip">{{ item }}</span> }
         </div>
+        @if (group.variant === 'games') { <div class="pixels" aria-hidden="true"></div> }
       </div>
-    </div>
-
-    <div class="skills-summary">
-      <div class="summary-card">
-        <h4>What I Bring to the Table</h4>
-        <ul>
-          <li>Strong foundation in modern web technologies</li>
-          <li>Experience with both frontend and backend development</li>
-          <li>Proven track record of delivering scalable solutions</li>
-          <li>Commitment to clean code and best practices</li>
-          <li>Ability to work effectively in agile teams</li>
-        </ul>
-      </div>
-    </div>
+    }
   </div>
 </div>
