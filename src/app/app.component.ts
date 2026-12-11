@@ -4,6 +4,7 @@ import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
 import { ExperienceComponent } from './components/experience/experience.component';
 import { SkillsComponent } from './components/skills/skills.component';
+import { PlayComponent } from './components/play/play.component';
 import { PortfolioComponent } from './components/portfolio/portfolio.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
@@ -18,6 +19,7 @@ import { scrollToSection } from './shared/smooth-scroll';
     AboutComponent,
     ExperienceComponent,
     SkillsComponent,
+    PlayComponent,
     PortfolioComponent,
     ContactComponent,
     FooterComponent,

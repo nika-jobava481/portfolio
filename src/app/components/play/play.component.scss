@@ -1,0 +1,75 @@
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  .section-head { margin-bottom: 0; }
+}
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 52ch; }
+
+.games {
+  list-style: none;
+  display: grid;
+  gap: 1.1rem;
+  li { display: flex; gap: 1rem; align-items: baseline; }
+  .n { font: 500 0.75rem/1 var(--font-mono); color: var(--accent); }
+  h3 { font-size: 1.15rem; margin-bottom: 0.2rem; }
+  p { color: var(--muted); font-size: 0.95rem; max-width: 48ch; }
+}
+
+.controls {
+  padding: 1rem 1.2rem;
+  max-width: 560px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+caption {
+  text-align: left;
+  padding-bottom: 0.7rem;
+  font: 600 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  span { color: var(--muted); font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
+}
+thead th {
+  padding-bottom: 0.45rem;
+  font: 500 0.68rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+}
+tbody tr { border-top: 1px solid var(--border); }
+tbody th, td { padding: 0.5rem 0.5rem 0.5rem 0; text-align: left; font-weight: 400; vertical-align: middle; }
+tbody th {
+  b { color: var(--text); font-weight: 600; }
+  span { color: var(--muted); font-size: 0.8rem; margin-left: 0.3rem; }
+}
+td { color: var(--muted); }
+em { font-style: normal; font-size: 0.75rem; margin: 0 0.3rem; color: var(--muted); }
+kbd {
+  display: inline-block;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--border-2);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font: 500 0.72rem/1 var(--font-mono);
+  color: var(--text);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.device { display: flex; justify-content: center; }
+.ph { width: min(100%, 352px); aspect-ratio: 352 / 600; border-radius: 34px 34px 40px 40px; background: var(--surface-2); }
+
+@media (hover: none) { .controls { display: none; } }
+
+@media (max-width: 860px) {
+  .play { grid-template-columns: 1fr; }
+  .device { order: 2; }
+}

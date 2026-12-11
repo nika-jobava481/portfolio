@@ -10,6 +10,19 @@
 .thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border); }
 .links { display: flex; gap: 0.6rem; margin-top: auto; padding-top: 0.5rem; }
 
+// a lone project fills the row: image left, text right
+@media (min-width: 861px) {
+  .project:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template: 1fr auto auto 1fr / 1.1fr 1fr;
+    column-gap: 2.5rem;
+    .thumb { grid-row: 1 / -1; }
+    h3 { align-self: end; font-size: 2rem; }
+    .links { align-self: start; margin-top: 0; }
+  }
+}
+
 .soon {
   display: grid;
   grid-template-columns: 1fr 1fr;

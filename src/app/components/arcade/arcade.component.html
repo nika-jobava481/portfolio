@@ -1,0 +1,82 @@
+<div
+  #pocket
+  class="pocket"
+  tabindex="0"
+  role="application"
+  aria-roledescription="handheld game console"
+  aria-label="NJ Pocket, a handheld with three games and a projects folder. Focus it to play with the keyboard: arrows move, X is A, Z is B, Enter is Start, Shift is Select, Escape releases the keyboard."
+  data-motion
+  [class.live]="focused()"
+  (keydown)="onKey($event, true)"
+  (keyup)="onKey($event, false)"
+  (focusin)="onFocusIn()"
+  (focusout)="onFocusOut($event)"
+  (contextmenu)="$event.preventDefault(); $event.stopPropagation()"
+>
+  <div class="top">
+    <span class="led" [class.on]="focused()" aria-hidden="true"></span>
+    <span class="brand" aria-hidden="true"><b>NJ</b> Pocket</span>
+    <button type="button" class="snd" [class.on]="sound()" (click)="toggleSound()" [attr.aria-pressed]="sound()">
+      <span class="snd-dot"></span>{{ sound() ? 'Sound on' : 'Sound off' }}
+    </button>
+  </div>
+
+  <div class="bezel">
+    <div class="glass">
+      <canvas #screen width="160" height="144" role="img" aria-label="Game screen"
+        (pointerdown)="screenDown($event)" (pointermove)="screenMove($event)"
+        (pointerup)="screenUp()" (pointercancel)="screenUp()" (wheel)="screenWheel($event)"></canvas>
+    </div>
+    <span class="bezel-label" aria-hidden="true">LCD · 160×144 · 4 shade</span>
+  </div>
+
+  <div class="controls" aria-hidden="true">
+    <div
+      class="dpad"
+      [attr.data-dir]="dir()"
+      (pointerdown)="dpad($event)"
+      (pointermove)="dpad($event)"
+      (pointerup)="dpadEnd()"
+      (pointercancel)="dpadEnd()"
+    >
+      <span class="arm h"></span><span class="arm v"></span><span class="hub"></span>
+      <kbd class="cap cap-dpad">Arrows / WASD</kbd>
+    </div>
+
+    <div class="ab">
+      <div class="key b">
+        <span class="round" [class.down]="pressedBtns().has('b')"
+          (pointerdown)="press($event, 'b')" (pointerup)="release('b')" (pointercancel)="release('b')"></span>
+        <span class="tag"><i>B</i><kbd class="cap">Z</kbd></span>
+      </div>
+      <div class="key a">
+        <span class="round" [class.down]="pressedBtns().has('a')"
+          (pointerdown)="press($event, 'a')" (pointerup)="release('a')" (pointercancel)="release('a')"></span>
+        <span class="tag"><i>A</i><kbd class="cap">X</kbd></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta" aria-hidden="true">
+    <div class="key">
+      <span class="pill" [class.down]="pressedBtns().has('select')"
+        (pointerdown)="press($event, 'select')" (pointerup)="release('select')" (pointercancel)="release('select')"></span>
+      <span class="tag"><i>Select</i><kbd class="cap">Shift</kbd></span>
+    </div>
+    <div class="key">
+      <span class="pill" [class.down]="pressedBtns().has('start')"
+        (pointerdown)="press($event, 'start')" (pointerup)="release('start')" (pointercancel)="release('start')"></span>
+      <span class="tag"><i>Start</i><kbd class="cap">Enter</kbd></span>
+    </div>
+  </div>
+
+  <span class="grille" aria-hidden="true"></span>
+</div>
+
+<p class="hint" [class.live]="focused()">
+  @if (focused()) {
+    <span class="dot"></span> Keyboard connected · <kbd>Esc</kbd> or click outside to release
+  } @else {
+    Click the console to play with your keyboard
+  }
+</p>

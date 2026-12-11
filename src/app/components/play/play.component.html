@@ -1,0 +1,48 @@
+<div class="container section play">
+  <div class="copy">
+    <header class="section-head" appReveal>
+      <span class="eyebrow"><b>04</b> Play</span>
+      <h2 class="section-title">Pocket <em>arcade.</em></h2>
+    </header>
+
+    <p class="lead" appReveal>
+      Most of my game work ships under NDA, so here's something you can actually play: a handheld I designed for
+      this site. It runs its own tiny OS with three original games written from scratch in TypeScript, plus a
+      Projects folder you can browse.
+    </p>
+
+    <ol class="games" appReveal>
+      @for (g of games; track g.name; let i = $index) {
+        <li><span class="n">0{{ i + 1 }}</span><div><h3>{{ g.name }}</h3><p>{{ g.text }}</p></div></li>
+      }
+    </ol>
+
+    <div class="controls card" appReveal>
+      <table>
+        <caption>Controls <span>· click the console first, Esc to let go</span></caption>
+        <thead><tr><th scope="col">Button</th><th scope="col">Keyboard</th><th scope="col">Mouse</th></tr></thead>
+        <tbody>
+          @for (c of controls; track c.button) {
+            <tr>
+              <th scope="row"><b>{{ c.button }}</b> <span>{{ c.does }}</span></th>
+              <td>@for (k of c.keys; track k; let last = $last) { <kbd>{{ k }}</kbd>@if (!last) { <em>or</em> } }</td>
+              <td>{{ c.mouse || '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chips" appReveal>
+      <span class="chip">TypeScript</span><span class="chip">Canvas 2D</span><span class="chip">Web Audio</span><span class="chip">Zero dependencies</span>
+    </div>
+  </div>
+
+  <div class="device">
+    @defer (on viewport; prefetch on idle) {
+      <app-arcade />
+    } @placeholder {
+      <div class="ph" aria-hidden="true"></div>
+    }
+  </div>
+</div>

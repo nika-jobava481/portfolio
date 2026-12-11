@@ -1,16 +1,8 @@
 import { Component } from '@angular/core';
 import { PROFILE } from '../../profile';
+import { PROJECTS } from '../../projects';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective, SpotlightDirective } from '../../shared/fx.directives';
-
-export interface Project {
-  title: string;
-  description: string;
-  tech: string[];
-  image?: string; // e.g. 'projects/my-game.webp' in /public
-  live?: string;
-  repo?: string;
-}
 
 @Component({
   selector: 'app-portfolio',
@@ -20,6 +12,5 @@ export interface Project {
 })
 export class PortfolioComponent {
   readonly p = PROFILE;
-  // Add real projects here; the "in progress" panel disappears once this has entries.
-  readonly projects: Project[] = [];
+  readonly projects = PROJECTS;
 }

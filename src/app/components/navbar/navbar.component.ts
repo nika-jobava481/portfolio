@@ -13,6 +13,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills' },
+    { id: 'play', label: 'Play' },
     { id: 'work', label: 'Work' },
     { id: 'contact', label: 'Contact' },
   ];

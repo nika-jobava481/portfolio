@@ -11,5 +11,5 @@ import { IconComponent } from '../../shared/icon.component';
 export class FooterComponent {
   readonly p = PROFILE;
   readonly year = new Date().getFullYear();
-  readonly links = ['About', 'Experience', 'Skills', 'Work', 'Contact'];
+  readonly links = ['About', 'Experience', 'Skills', 'Play', 'Work', 'Contact'];
 }
