@@ -2,9 +2,7 @@ import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, inj
 import { Button, H, Input, STEP, Screen, Sfx, W } from './engine';
 import { PocketRuntime } from './runtime';
 import { PROJECTS } from '../../projects';
-import { Orbit } from './games/orbit';
-import { Grapple } from './games/grapple';
-import { Lumen } from './games/lumen';
+import { createGames } from './games';
 
 const KEYS: Record<string, Button> = {
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
@@ -31,7 +29,7 @@ export class ArcadeComponent implements AfterViewInit, OnDestroy {
   private zone = inject(NgZone);
   private input = new Input();
   private sfx = new Sfx();
-  private runtime = new PocketRuntime([new Orbit(), new Grapple(), new Lumen()], PROJECTS);
+  private runtime = new PocketRuntime(createGames(), PROJECTS);
   private screen!: Screen;
   private io?: IntersectionObserver;
   private raf = 0;

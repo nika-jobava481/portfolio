@@ -4,8 +4,8 @@ export const W = 160;
 export const H = 144;
 export const STEP = 1 / 60;
 
-/** 0 = background … 3 = brightest. Lime LCD tint to match the site. */
-export const PALETTE = ['#0c1405', '#2e4510', '#7da61c', '#c6ff3d'];
+/** 0 = background … 3 = brightest. Lime LCD tint; the top shade is paler than the site accent so text stands apart from artwork. */
+export const PALETTE = ['#090f05', '#2c4216', '#93c52a', '#e2ff9a'];
 export type Shade = 0 | 1 | 2 | 3;
 
 export type Button = 'up' | 'down' | 'left' | 'right' | 'a' | 'b' | 'start' | 'select';
@@ -14,7 +14,10 @@ export type Button = 'up' | 'down' | 'left' | 'right' | 'a' | 'b' | 'start' | 's
 export interface Game {
   readonly id: string;
   readonly title: string;
-  readonly tagline: string;
+  /** Shown before the game starts. Max 37 characters a line, 4 lines. */
+  readonly help: string[];
+  /** [button, what it does] */
+  readonly keys: [string, string][];
   score: number;
   start(): void;
   /** Fixed 1/60 s step. Return true when the game is over. */

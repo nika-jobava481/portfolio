@@ -13,7 +13,12 @@ interface Comet { x: number; y: number; vx: number; vy: number; warn: number }
 export class Orbit implements Game {
   readonly id = 'orbit';
   readonly title = 'Orbit';
-  readonly tagline = 'Hold A: rise. Let go: fall.';
+  readonly help = [
+    'Circle the core and grab sparks.',
+    'Quick grabs in a row score more.',
+    'Dodge comets. Never touch the core.',
+  ];
+  readonly keys: [string, string][] = [['HOLD A', 'FLY OUT'], ['LET GO', 'FALL IN']];
   score = 0;
 
   private a = 0;

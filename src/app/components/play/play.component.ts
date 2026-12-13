@@ -10,9 +10,13 @@ import { RevealDirective } from '../../shared/fx.directives';
 })
 export class PlayComponent {
   readonly games = [
-    { name: 'Orbit', text: 'Circle a burning core. Hold A to climb, let go to fall, and thread through comets for sparks.' },
-    { name: 'Grapple', text: 'Hook the anchor above, reel in, and fling yourself upward before the screen leaves you behind.' },
-    { name: 'Lumen', text: 'A pitch-black maze. Every sonar pulse shows the walls, and tells the shades where you are.' },
+    { name: 'Orbit', text: 'Circle a burning core, grab sparks, dodge comets.' },
+    { name: 'Grapple', text: 'Hook, swing and fling yourself upward.' },
+    { name: 'Lumen', text: 'A dark maze where every sonar pulse gives you away.' },
+    { name: 'Replay', text: 'Every core you take sets loose a ghost of your own path.' },
+    { name: 'Beacon', text: 'Be the lighthouse. Turn ships away from the rocks.' },
+    { name: 'Fission', text: 'Slide atoms together. Exactly 10 explodes, more turns to lead.' },
+    { name: 'Polar', text: 'Flip your charge to ride magnetic walls through gates.' },
   ];
   readonly controls = [
     { button: 'D-pad', does: 'Move / pick', keys: ['Arrows', 'WASD'], mouse: 'Hover / wheel' },

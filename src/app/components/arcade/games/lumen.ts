@@ -61,7 +61,12 @@ interface Shade { x: number; y: number; target: P | null; timer: number }
 export class Lumen implements Game {
   readonly id = 'lumen';
   readonly title = 'Lumen';
-  readonly tagline = 'Pulse to see. They hear it.';
+  readonly help = [
+    'Find 3 shards in the dark,',
+    'then reach the exit.',
+    'Pulses show walls but wake shades.',
+  ];
+  readonly keys: [string, string][] = [['D-PAD', 'MOVE'], ['A', 'PULSE']];
   score = 0;
 
   private maze: Maze = [];

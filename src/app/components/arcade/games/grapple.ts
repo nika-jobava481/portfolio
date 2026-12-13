@@ -6,20 +6,34 @@ const REEL = 42;        // rope shortening speed while A is held
 const LEDGE = 134;      // world y of the starting ledge
 const HUD = 9;
 
-interface Pt { x: number; y: number }
+export interface Pt { x: number; y: number }
 
-/** One button: hold A to hook the nearest anchor above and reel in, release to fling. Don't fall off the screen. */
+/** Next anchor up: always a clear step sideways (no columns) and always close enough to reach. */
+export function nextAnchor(from: Pt, climbed: number): Pt {
+  const step = rand(20, 46);
+  const side = from.x - step < 14 ? 1 : from.x + step > W - 14 ? -1 : Math.random() < 0.5 ? 1 : -1;
+  return { x: from.x + side * step, y: from.y - rand(24, 34) - Math.min(climbed / 400, 8) };
+}
+
+/** One button: hold A to hook the nearest anchor above and reel in, release to fling. The rope snaps if you hang on too long. */
 export class Grapple implements Game {
   readonly id = 'grapple';
   readonly title = 'Grapple';
-  readonly tagline = 'Hook. Swing. Fling.';
+  readonly help = [
+    'Swing between anchors to climb.',
+    'The rope blinks, then snaps. Fling',
+    'yourself on before it does.',
+    'Stay ahead of the rising screen.',
+  ];
+  readonly keys: [string, string][] = [['HOLD A', 'HOOK AND REEL IN'], ['LET GO', 'FLING']];
   score = 0;
 
   private p: Pt = { x: 0, y: 0 };
   private v: Pt = { x: 0, y: 0 };
   private hook: Pt | null = null;
-  private lastHook: Pt | null = null; // never re-grab the anchor you just let go of
+  private lastHook: Pt | null = null; // the anchor you just left, only offered again if nothing above it is in reach
   private rope = 0;
+  private grip = 0; // seconds until the rope snaps
   private onLedge = true;
   private camY = 0;
   private time = 0;
@@ -45,20 +59,18 @@ export class Grapple implements Game {
 
   private fillAnchors() {
     while (this.lastAnchor.y > this.camY - 40) {
-      const gap = rand(24, 34) + Math.min(this.best / 400, 8);
-      this.lastAnchor = { x: clamp(this.lastAnchor.x + rand(-62, 62), 14, W - 14), y: this.lastAnchor.y - gap };
+      this.lastAnchor = nextAnchor(this.lastAnchor, this.best);
       this.anchors.push({ ...this.lastAnchor });
     }
     this.anchors = this.anchors.filter(a => a.y < this.camY + H + 20);
   }
 
+  /** The next anchor up the climb, even when a later one is nearer. Falls back to the nearest one to save yourself. */
   private target(): Pt | undefined {
-    let best: Pt | undefined, bestD = REACH;
-    for (const a of this.anchors) {
-      const d = Math.hypot(a.x - this.p.x, a.y - this.p.y);
-      if (a !== this.lastHook && a.y < this.p.y - 4 && d < bestD) { best = a; bestD = d; }
-    }
-    return best;
+    const dist = (a: Pt) => Math.hypot(a.x - this.p.x, a.y - this.p.y);
+    const inReach = this.anchors.filter(a => a.y < this.p.y + 5 && dist(a) < REACH); // ordered bottom to top
+    const last = this.lastHook;
+    return inReach.find(a => !last || a.y < last.y) ?? inReach.sort((a, b) => dist(a) - dist(b))[0];
   }
 
   update(input: Input, sfx: Sfx): boolean {
@@ -68,6 +80,7 @@ export class Grapple implements Game {
       if (t) {
         this.hook = this.lastHook = t;
         this.rope = Math.hypot(t.x - this.p.x, t.y - this.p.y);
+        this.grip = Math.max(0.8, 1.4 - this.best / 1400);
         this.onLedge = false;
         sfx.tone(700, 0.05, { to: 1100 });
       } else {
@@ -76,12 +89,18 @@ export class Grapple implements Game {
     }
     if (this.hook && !input.isHeld('a')) {
       this.hook = null;
-      this.v.y -= 22; // a little release pop feels better than pure physics
+      // a little pop, and any upward swing is boosted, so flinging beats hanging around
+      this.v.x *= 1.15;
+      this.v.y = this.v.y * (this.v.y < 0 ? 1.15 : 1) - 24;
       sfx.tone(500, 0.04, { to: 300 });
     }
 
     if (this.onLedge) return false;
     this.time += dt;
+    if (this.hook && (this.grip -= dt) <= 0) {
+      this.hook = null;
+      sfx.tone(180, 0.1, { to: 90 });
+    }
 
     this.v.y = Math.min(this.v.y + G * dt, 230);
     this.v.x *= 0.998;
@@ -110,7 +129,7 @@ export class Grapple implements Game {
     // camera follows upward only, and slowly rises on its own to keep the pressure on
     const follow = this.p.y - 64;
     if (follow < this.camY) this.camY += (follow - this.camY) * 0.12;
-    this.camY -= Math.min(5 + this.best / 50, 24) * dt * Math.min(1, this.time / 3);
+    this.camY -= Math.min(5 + this.best / 60, 30) * dt * Math.min(1, this.time / 3);
 
     this.best = Math.max(this.best, LEDGE - this.p.y);
     this.score = Math.floor(this.best / 8);
@@ -146,14 +165,16 @@ export class Grapple implements Game {
     const t = this.hook ? null : this.target();
     for (const a of this.anchors) {
       const x = a.x, y = a.y - cy;
-      s.frame(x - 1, y - 1, 3, 3, a === this.hook ? 3 : 2);
+      // the one you just left is dimmed, so it is clear why the rope goes for another
+      s.frame(x - 1, y - 1, 3, 3, a === this.hook ? 3 : a === this.lastHook && a !== t ? 1 : 2);
       if (a === t) {
         const blink = Math.floor(performance.now() / 160) % 2;
         s.frame(x - 3, y - 3, 7, 7, blink ? 3 : 2);
       }
     }
 
-    if (this.hook) s.line(this.p.x, this.p.y - cy, this.hook.x, this.hook.y - cy, 2);
+    const snapping = this.grip < 0.45 && Math.floor(this.grip * 16) % 2 === 0;
+    if (this.hook && !snapping) s.line(this.p.x, this.p.y - cy, this.hook.x, this.hook.y - cy, 2);
     else if (t && !this.onLedge) s.line(this.p.x, this.p.y - cy, t.x, t.y - cy, 1, 2);
 
     s.rect(this.p.x - 2, this.p.y - cy - 2, 5, 5, 3);

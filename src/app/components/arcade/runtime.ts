@@ -1,7 +1,7 @@
 import { Game, H, Input, STEP, Screen, Sfx, Shade, W, hiScore, wrap } from './engine';
 import type { Project } from '../../projects';
 
-export type State = 'boot' | 'home' | 'folder' | 'project' | 'play' | 'pause' | 'over';
+export type State = 'boot' | 'home' | 'folder' | 'project' | 'intro' | 'play' | 'pause' | 'over';
 
 type Rect = { x: number; y: number; w: number; h: number };
 type App = { kind: 'game'; game: Game } | { kind: 'folder' };
@@ -28,7 +28,7 @@ export class PocketRuntime {
   private dimmed?: HTMLCanvasElement;
 
   constructor(readonly games: Game[], readonly projects: Project[]) {
-    this.apps = [...games.map(game => ({ kind: 'game' as const, game })), { kind: 'folder' }];
+    this.apps = [{ kind: 'folder' }, ...games.map(game => ({ kind: 'game' as const, game }))];
   }
 
   pause() {
@@ -72,6 +72,11 @@ export class PocketRuntime {
         if (back) { this.to('folder'); sfx.tone(330, 0.05); }
         break;
 
+      case 'intro':
+        if (go) { this.game!.start(); this.to('play'); sfx.tone(660, 0.06, { to: 990 }); }
+        else if (back) { this.to('home'); sfx.tone(330, 0.05); }
+        break;
+
       case 'play':
         if (input.pressed('start')) { this.to('pause'); sfx.tone(330, 0.05); break; }
         if (this.game!.update(input, sfx)) {
@@ -98,7 +103,7 @@ export class PocketRuntime {
     const app = this.apps[this.homeSel];
     sfx.tone(660, 0.06, { to: 990 });
     if (app.kind === 'folder') { this.folderSel = 0; this.to('folder'); }
-    else { this.game = app.game; this.game.start(); this.to('play'); }
+    else { this.game = app.game; this.to('intro'); }
   }
 
   private openProject(sfx: Sfx) {
@@ -160,7 +165,7 @@ export class PocketRuntime {
   }
 
   private homeCell(i: number): Rect {
-    return { x: (i % HOME_COLS) * 40, y: 16 + Math.floor(i / HOME_COLS) * 46, w: 40, h: 40 };
+    return { x: (i % HOME_COLS) * 40, y: 16 + Math.floor(i / HOME_COLS) * 42, w: 40, h: 40 };
   }
 
   private get firstRow() {
@@ -199,6 +204,7 @@ export class PocketRuntime {
       case 'home': return this.drawHome(s);
       case 'folder': return this.drawFolder(s);
       case 'project': return this.drawProject(s);
+      case 'intro': return this.drawIntro(s);
     }
     this.game!.draw(s);
     if (this.state === 'pause') {
@@ -231,7 +237,7 @@ export class PocketRuntime {
       const w = Math.min(1, (this.t - 0.85) / 0.4) * 70;
       s.rect(W / 2 - w / 2, 96, w, 1, 3);
     }
-    if (this.t > 1.2) s.text('POCKET EDITION', W / 2, 120, 1, { align: 'center' });
+    if (this.t > 1.2) s.text('POCKET EDITION', W / 2, 120, 2, { align: 'center' });
   }
 
   private drawHome(s: Screen) {
@@ -240,7 +246,7 @@ export class PocketRuntime {
     this.apps.forEach((app, i) => {
       const col = i % HOME_COLS, row = Math.floor(i / HOME_COLS);
       const cx = col * 40 + 20;
-      const y = 18 + row * 46;
+      const y = 18 + row * 42;
       const on = i === this.homeSel;
       const label = app.kind === 'folder' ? 'PROJECTS' : app.game.title;
       this.tile(s, cx - TILE / 2, y - (on ? 1 : 0), on);
@@ -256,14 +262,14 @@ export class PocketRuntime {
     s.rect(FX, FY, FW, FH, 0);
     s.frame(FX, FY, FW, FH, 2);
     s.text('PROJECTS', FX + 6, FY + 5, 3);
-    s.text(this.projects.length + (this.projects.length === 1 ? ' ITEM' : ' ITEMS'), FX + FW - 6, FY + 5, 1, { align: 'right' });
+    s.text(this.projects.length + (this.projects.length === 1 ? ' ITEM' : ' ITEMS'), FX + FW - 6, FY + 5, 2, { align: 'right' });
     s.rect(FX + 4, FY + 13, FW - 8, 1, 1);
 
     if (!this.projects.length) {
       this.icon(s, 'folder', W / 2, FY + 40, false);
       s.text('NOTHING HERE YET', W / 2, FY + 60, 2, { align: 'center' });
-      s.text('PROJECTS ARE ON', W / 2, FY + 72, 1, { align: 'center' });
-      s.text('THEIR WAY', W / 2, FY + 80, 1, { align: 'center' });
+      s.text('PROJECTS ARE ON', W / 2, FY + 72, 2, { align: 'center' });
+      s.text('THEIR WAY', W / 2, FY + 80, 2, { align: 'center' });
     } else {
       this.projects.forEach((p, i) => {
         if (!this.folderVisible(i)) return;
@@ -271,8 +277,8 @@ export class PocketRuntime {
         const on = i === this.folderSel;
         if (on) { s.rect(x, y, w, h, 1); s.rect(x, y, 2, h, 3); }
         this.projectIcon(s, p, x + 6, y + 3);
-        s.text(p.title.slice(0, 25), x + 27, y + 5, on ? 3 : 2);
-        if (p.tech.length) s.text(p.tech[0].slice(0, 25), x + 27, y + 13, on ? 2 : 1);
+        s.text(p.title.slice(0, 25), x + 27, y + 5, 3);
+        if (p.tech.length) s.text(p.tech[0].slice(0, 25), x + 27, y + 13, 2);
       });
       const rows = this.projects.length;
       if (rows > ROWS_VISIBLE) {
@@ -284,6 +290,27 @@ export class PocketRuntime {
       }
     }
     this.hintBar(s, this.projects.length ? 'A OPEN' : '', 'B BACK');
+  }
+
+  private drawIntro(s: Screen) {
+    const g = this.game!;
+    s.clear(0);
+    this.tile(s, 6, 8, false);
+    this.icon(s, g.id, 6 + TILE / 2, 8 + TILE / 2, false);
+    s.text(g.title, 38, 10, 3, { scale: 2 });
+    const best = hiScore.get(g.id);
+    s.text(best ? 'BEST ' + best : 'HOW TO PLAY', 38, 25, 2);
+    s.rect(6, 39, W - 12, 1, 1);
+
+    g.help.forEach((line, i) => s.text(line, 6, 46 + i * 9, 3));
+    g.keys.forEach(([key, does], i) => {
+      const y = 92 + i * 14;
+      const w = s.textWidth(key) + 6;
+      s.rect(6, y - 3, w, 11, 2);
+      s.text(key, 9, y, 0);
+      s.text(does, 6 + w + 6, y, 3);
+    });
+    this.hintBar(s, Math.floor(this.t * 2) % 2 ? '' : 'A START', 'B BACK');
   }
 
   private drawProject(s: Screen) {
@@ -301,7 +328,7 @@ export class PocketRuntime {
     for (const line of wrap(p.description, 37).slice(0, 8)) { s.text(line, 6, y, 2); y += 7; }
     if (p.tech.length) {
       y += 3;
-      for (const line of wrap(p.tech.join(' / '), 37).slice(0, 3)) { s.text(line, 6, y, 1); y += 7; }
+      for (const line of wrap(p.tech.join(' / '), 37).slice(0, 3)) { s.text(line, 6, y, 2); y += 7; }
     }
 
     const link = p.live ? 'A OPEN LIVE' : p.repo ? 'A OPEN CODE' : 'NO LINK YET';
@@ -342,8 +369,9 @@ export class PocketRuntime {
 
   private label(s: Screen, text: string, cx: number, y: number, on: boolean) {
     const t = text.length > 9 ? text.slice(0, 8) + '.' : text;
-    s.text(t, cx + 1, y + 1, 0, { align: 'center' }); // drop shadow so labels read over the wallpaper
-    s.text(t, cx, y, on ? 3 : 2, { align: 'center' });
+    const w = s.textWidth(t) + 4;
+    s.rect(cx - w / 2, y - 2, w, 9, on ? 3 : 0); // plate, so labels read over the wallpaper
+    s.text(t, cx, y, on ? 0 : 3, { align: 'center' });
   }
 
   private icon(s: Screen, id: string, cx: number, cy: number, on: boolean) {
@@ -360,6 +388,25 @@ export class PocketRuntime {
       s.circle(cx, cy, 9, 1, 1);
       s.circle(cx, cy, 5, 2, 1);
       s.rect(cx - 1, cy - 1, 3, 3, hi);
+    } else if (id === 'replay') {
+      s.frame(cx - 8, cy - 7, 6, 6, 1);
+      s.frame(cx - 4, cy - 3, 6, 6, 2);
+      s.rect(cx + 1, cy + 2, 6, 6, hi);
+    } else if (id === 'beacon') {
+      s.rect(cx - 8, cy - 2, 5, 9, mid);
+      s.rect(cx - 7, cy - 5, 3, 3, hi);
+      for (const dy of [-5, -2, 1]) s.line(cx - 2, cy - 4, cx + 8, cy - 2 + dy, 2);
+    } else if (id === 'fission') {
+      s.disc(cx - 4, cy + 3, 4, mid);
+      s.disc(cx + 5, cy - 4, 3, hi);
+      for (const [dx, dy] of [[-7, -7], [-2, -8], [7, 4], [3, 8]]) s.rect(cx + dx, cy + dy, 2, 2, 2);
+    } else if (id === 'polar') {
+      s.disc(cx, cy, 8, 2);
+      s.rect(cx, cy - 8, 9, 17, 0);
+      s.circle(cx, cy, 8, hi);
+      s.rect(cx - 6, cy, 5, 1, 0);
+      s.rect(cx + 2, cy, 5, 1, hi);
+      s.rect(cx + 4, cy - 2, 1, 5, hi);
     } else if (id === 'folder') {
       s.rect(cx - 8, cy - 7, 7, 3, 2);
       s.rect(cx - 8, cy - 5, 16, 11, 2);
@@ -389,37 +436,36 @@ function makeWallpaper(dim: boolean): HTMLCanvasElement {
   canvas.width = W;
   canvas.height = H;
   const s = new Screen(canvas.getContext('2d')!);
-  const HORIZON = 98;
+  const HORIZON = 114;
   s.clear(0);
 
   // stars, kept below the icon labels so they never read as punctuation
-  for (let i = 0; i < 34; i++) s.rect((i * 73 + 11) % W, 54 + ((i * 37) % 36), 1, 1, i % 6 === 0 ? 2 : 1);
+  for (let i = 0; i < 34; i++) s.rect((i * 73 + 11) % W, 54 + ((i * 37) % 36), 1, 1, 1);
   // haze near the horizon (ordered dither)
-  for (let y = 70; y < HORIZON; y++) {
+  for (let y = 84; y < HORIZON; y++) {
     for (let x = 0; x < W; x++) {
-      const density = (y - 70) / (HORIZON - 70);
-      if (((x * 7 + y * 13) % 16) / 16 < density * 0.5) s.rect(x, y, 1, 1, 1);
+      const density = (y - 84) / (HORIZON - 84);
+      if (((x * 7 + y * 13) % 16) / 16 < density * 0.25) s.rect(x, y, 1, 1, 1);
     }
   }
   // sun with synthwave cut lines
-  const sx = 112, sy = 86, r = 24;
+  const sx = 100, sy = 111, r = 15; // low enough to stay clear of the icons
   for (let y = sy - r; y < HORIZON; y++) {
     // horizontal gaps that get thicker towards the horizon
     const cut = y >= sy - 3 && (y - sy + 3) % 5 < Math.min(3, 1 + Math.floor((y - sy + 3) / 8));
     if (cut) continue;
     const w = Math.round(Math.sqrt(Math.max(0, r * r - (y - sy) ** 2)));
-    s.rect(sx - w, y, w * 2 + 1, 1, y < sy - 6 ? 3 : 2);
+    s.rect(sx - w, y, w * 2 + 1, 1, 2);
   }
   // mountains
   for (let x = 0; x < W; x++) {
-    const h = 9 + 6 * Math.sin(x * 0.06) + 4 * Math.sin(x * 0.17 + 1) + (x < 60 ? 9 * Math.sin((x / 60) * Math.PI) : 0);
+    const h = 5 + 3 * Math.sin(x * 0.06) + 2 * Math.sin(x * 0.17 + 1) + (x < 60 ? 6 * Math.sin((x / 60) * Math.PI) : 0);
     const top = Math.round(HORIZON - Math.max(2, h));
     s.rect(x, top, 1, HORIZON - top, 1);
-    s.rect(x, top, 1, 1, 2);
   }
   // ground grid
   s.rect(0, HORIZON, W, H - HORIZON, 0);
-  s.rect(0, HORIZON, W, 1, 3);
+  s.rect(0, HORIZON, W, 1, 2);
   for (let k = 1; k < 9; k++) {
     const y = HORIZON + Math.round(k * k * 0.7);
     if (y < H) s.rect(0, y, W, 1, 1);
