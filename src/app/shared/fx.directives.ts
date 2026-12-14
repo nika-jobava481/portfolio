@@ -1,12 +1,13 @@
-import { Directive, ElementRef, NgZone, OnDestroy, OnInit, inject } from '@angular/core';
+import { Directive, ElementRef, NgZone, OnDestroy, OnInit, afterNextRender, inject } from '@angular/core';
 
 /** Fades/slides the element in the first time it scrolls into view. Stagger with style="--d: n". */
 @Directive({ selector: '[appReveal]' })
-export class RevealDirective implements OnInit, OnDestroy {
+export class RevealDirective implements OnDestroy {
   private el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private io?: IntersectionObserver;
 
-  ngOnInit() {
+  // afterNextRender: browser only, so the prerendered HTML is never hidden
+  private start = afterNextRender(() => {
     this.el.classList.add('reveal');
     this.io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
@@ -15,7 +16,7 @@ export class RevealDirective implements OnInit, OnDestroy {
       }
     }, { rootMargin: '0px 0px -60px 0px' });
     this.io.observe(this.el);
-  }
+  });
 
   ngOnDestroy() { this.io?.disconnect(); }
 }

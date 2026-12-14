@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, inject } from '@angular/core';
+import { Component, DestroyRef, ElementRef, NgZone, ViewChild, afterNextRender, inject } from '@angular/core';
 import { RevealDirective } from '../../shared/fx.directives';
 
 @Component({
@@ -7,9 +7,10 @@ import { RevealDirective } from '../../shared/fx.directives';
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.scss',
 })
-export class ExperienceComponent implements AfterViewInit, OnDestroy {
+export class ExperienceComponent {
   @ViewChild('road', { static: true }) road!: ElementRef<HTMLElement>;
   private zone = inject(NgZone);
+  private destroyRef = inject(DestroyRef);
   private onScroll = () => {
     // fill the rail up to the middle of the viewport
     const el = this.road.nativeElement, r = el.getBoundingClientRect();
@@ -52,16 +53,15 @@ export class ExperienceComponent implements AfterViewInit, OnDestroy {
     },
   ];
 
-  ngAfterViewInit() {
+  private start = afterNextRender(() => {
     this.zone.runOutsideAngular(() => {
       addEventListener('scroll', this.onScroll, { passive: true });
       addEventListener('resize', this.onScroll, { passive: true });
     });
     this.onScroll();
-  }
-
-  ngOnDestroy() {
-    removeEventListener('scroll', this.onScroll);
-    removeEventListener('resize', this.onScroll);
-  }
+    this.destroyRef.onDestroy(() => {
+      removeEventListener('scroll', this.onScroll);
+      removeEventListener('resize', this.onScroll);
+    });
+  });
 }

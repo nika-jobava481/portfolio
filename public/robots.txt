@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nika-jobava.vercel.app/sitemap.xml

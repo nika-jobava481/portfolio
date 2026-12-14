@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, inject } from '@angular/core';
+import { Component, ElementRef, NgZone, OnDestroy, ViewChild, afterNextRender, inject } from '@angular/core';
 import { PROFILE } from '../../profile';
 import { IconComponent } from '../../shared/icon.component';
 import { startHeroScene } from './hero-scene';
@@ -11,7 +11,7 @@ const STACK = ['Angular', 'TypeScript', 'PixiJS', 'SCSS', 'JavaScript', 'HTML5',
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
 })
-export class HeroComponent implements AfterViewInit, OnDestroy {
+export class HeroComponent implements OnDestroy {
   @ViewChild('stage', { static: true }) stage!: ElementRef<HTMLElement>;
   @ViewChild('hero', { static: true }) hero!: ElementRef<HTMLElement>;
   readonly p = PROFILE;
@@ -20,14 +20,14 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   private cleanup?: () => void;
   private destroyed = false;
 
-  ngAfterViewInit() {
+  private start = afterNextRender(() => {
     // without WebGL the hero just keeps its CSS background
     this.zone.runOutsideAngular(() =>
       startHeroScene(this.stage.nativeElement, this.hero.nativeElement)
         .then(stop => (this.destroyed ? stop() : (this.cleanup = stop)))
         .catch(err => console.warn('Hero scene disabled:', err)),
     );
-  }
+  });
 
   ngOnDestroy() {
     this.destroyed = true;

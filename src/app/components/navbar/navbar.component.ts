@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, HostListener, OnDestroy, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, afterNextRender, inject, signal } from '@angular/core';
 import { PROFILE } from '../../profile';
 import { IconComponent } from '../../shared/icon.component';
 
@@ -8,7 +8,7 @@ import { IconComponent } from '../../shared/icon.component';
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })
-export class NavbarComponent implements AfterViewInit, OnDestroy {
+export class NavbarComponent {
   readonly links = [
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
@@ -21,7 +21,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   isScrolled = false;
   menuOpen = false;
   active = signal(''); // signal: the observer callback runs outside Angular's zone
-  private io?: IntersectionObserver;
+  private destroyRef = inject(DestroyRef);
 
   @HostListener('window:scroll')
   onScroll() { this.isScrolled = window.scrollY > 24; }
@@ -32,20 +32,19 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   @HostListener('window:resize')
   onResize() { if (this.menuOpen && window.innerWidth > 860) this.setMenu(false); }
 
-  ngAfterViewInit() {
-    this.io = new IntersectionObserver(entries => {
+  private start = afterNextRender(() => {
+    const io = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) this.active.set(e.target.id);
     }, { rootMargin: '-45% 0px -50% 0px' });
     for (const id of ['hero', ...this.links.map(l => l.id)]) {
       const el = document.getElementById(id);
-      if (el) this.io.observe(el);
+      if (el) io.observe(el);
     }
-  }
-
-  ngOnDestroy() {
-    this.io?.disconnect();
-    document.body.style.overflow = '';
-  }
+    this.destroyRef.onDestroy(() => {
+      io.disconnect();
+      document.body.style.overflow = '';
+    });
+  });
 
   setMenu(open: boolean) {
     this.menuOpen = open;
