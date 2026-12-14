@@ -3,5 +3,9 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist/portfolio/browser",
-  "redirects": [{ "source": "/home", "destination": "/", "permanent": true }]
+  "routes": [
+    { "src": "/home/?", "status": 308, "headers": { "Location": "/" } },
+    { "handle": "filesystem" },
+    { "src": "/.*", "status": 404, "dest": "/404.html" }
+  ]
 }
